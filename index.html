@@ -9,339 +9,240 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #f0eaff;
-            --surface: #ffffff;
-            --surface2: #faf6ff;
-            --purple-light: #e8deff;
-            --purple: #b69df8;
-            --purple-dark: #7c5cbf;
-            --purple-deep: #5b3fa0;
-            --pink: #f9c4d0;
-            --pink-dark: #e87fa0;
-            --yellow: #fde68a;
-            --yellow-dark: #f59e0b;
-            --green: #bbf7d0;
-            --green-dark: #22c55e;
-            --blue: #bfdbfe;
-            --blue-dark: #3b82f6;
-            --orange: #fed7aa;
-            --orange-dark: #f97316;
-            --text: #2d1b69;
-            --text-soft: #6b5a8e;
-            --text-muted: #a090c0;
-            --shadow-sm: 0 4px 12px rgba(124,92,191,0.12);
-            --shadow: 0 8px 24px rgba(124,92,191,0.18);
-            --shadow-lg: 0 16px 40px rgba(124,92,191,0.22);
-            --radius: 20px;
-            --radius-sm: 12px;
+            --bg:#f0eaff;--surface:#ffffff;--surface2:#faf6ff;
+            --purple-light:#e8deff;--purple:#b69df8;--purple-dark:#7c5cbf;--purple-deep:#5b3fa0;
+            --pink:#f9c4d0;--pink-dark:#e87fa0;--yellow:#fde68a;--yellow-dark:#f59e0b;
+            --green:#bbf7d0;--green-dark:#22c55e;--blue:#bfdbfe;--blue-dark:#3b82f6;
+            --orange:#fed7aa;--orange-dark:#f97316;
+            --text:#2d1b69;--text-soft:#6b5a8e;--text-muted:#a090c0;
+            --shadow-sm:0 4px 12px rgba(124,92,191,.12);--shadow:0 8px 24px rgba(124,92,191,.18);
+            --radius:20px;--radius-sm:12px;
         }
+        *{box-sizing:border-box;margin:0;padding:0;}
+        body{font-family:'Nunito',sans-serif;background-color:var(--bg);background-image:radial-gradient(circle at 20% 20%,rgba(182,157,248,.2) 0%,transparent 50%),radial-gradient(circle at 80% 80%,rgba(249,196,208,.2) 0%,transparent 50%);min-height:100vh;color:var(--text);}
+        .clay{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.8);}
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+        @keyframes pop-in{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+        @keyframes slide-up{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+        @keyframes shimmer{0%,100%{opacity:1}50%{opacity:.6}}
+        @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        /* TOAST */
+        #toast-container{position:fixed;top:16px;right:16px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
+        .toast{padding:12px 18px;border-radius:14px;font-size:13px;font-weight:700;box-shadow:var(--shadow);transform:translateX(120px);opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);pointer-events:auto;display:flex;align-items:center;gap:8px;}
+        .toast.show{transform:translateX(0);opacity:1;}
+        .toast-success{background:#d1fae5;color:#065f46;border:2px solid #6ee7b7;}
+        .toast-error{background:#fee2e2;color:#991b1b;border:2px solid #fca5a5;}
+        .toast-info{background:var(--purple-light);color:var(--purple-deep);border:2px solid var(--purple);}
 
-        body {
-            font-family: 'Nunito', sans-serif;
-            background-color: var(--bg);
-            background-image: 
-                radial-gradient(circle at 20% 20%, rgba(182,157,248,0.2) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(249,196,208,0.2) 0%, transparent 50%),
-                radial-gradient(circle at 60% 30%, rgba(253,230,138,0.1) 0%, transparent 40%);
-            min-height: 100vh;
-            color: var(--text);
-        }
+        /* LANDING */
+        #screen-landing{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+        .landing-card{max-width:440px;width:100%;padding:40px 36px;position:relative;overflow:hidden;}
+        .landing-deco{position:absolute;font-size:80px;opacity:.08;pointer-events:none;}
+        .landing-title{font-family:'Baloo 2',cursive;font-size:26px;font-weight:800;color:var(--purple-deep);text-align:center;line-height:1.2;}
+        .landing-sub{text-align:center;font-size:13px;color:var(--text-soft);margin-top:6px;font-weight:600;}
+        .emoji-hero{font-size:60px;text-align:center;display:block;margin-bottom:16px;animation:float 3s ease-in-out infinite;}
 
-        /* ─── CLAY CARD STYLE ─── */
-        .clay {
-            background: white;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.8);
-        }
-        .clay-purple { background: linear-gradient(135deg, #b69df8 0%, #9b7fe8 100%); color: white; }
-        .clay-pink { background: linear-gradient(135deg, #f9c4d0 0%, #f4a1b8 100%); }
-        .clay-yellow { background: linear-gradient(135deg, #fde68a 0%, #fbbf24 100%); }
-        .clay-green { background: linear-gradient(135deg, #bbf7d0 0%, #6ee7b7 100%); }
-        .clay-blue { background: linear-gradient(135deg, #bfdbfe 0%, #93c5fd 100%); }
-        .clay-orange { background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%); }
+        /* BUTTONS */
+        .btn{width:100%;padding:14px;border:none;border-radius:14px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;cursor:pointer;transition:all .2s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;justify-content:center;gap:8px;}
+        .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(124,92,191,.3);}
+        .btn:active{transform:scale(.97);}
+        .btn-purple{background:linear-gradient(135deg,var(--purple),var(--purple-dark));color:#fff;}
+        .btn-yellow{background:linear-gradient(135deg,var(--yellow),var(--yellow-dark));color:var(--text);}
+        .btn-green{background:linear-gradient(135deg,var(--green),var(--green-dark));color:#fff;}
+        .btn-ghost{background:var(--purple-light);color:var(--purple-deep);}
+        .btn-sm{padding:8px 16px;font-size:13px;border-radius:10px;}
 
-        /* ─── TOAST ─── */
-        #toast-container { position: fixed; top: 16px; right: 16px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
-        .toast { padding: 12px 18px; border-radius: 14px; font-size: 13px; font-weight: 700; box-shadow: var(--shadow); transform: translateX(120px); opacity: 0; transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1); pointer-events: auto; display: flex; align-items: center; gap: 8px; }
-        .toast.show { transform: translateX(0); opacity: 1; }
-        .toast-success { background: #d1fae5; color: #065f46; border: 2px solid #6ee7b7; }
-        .toast-error { background: #fee2e2; color: #991b1b; border: 2px solid #fca5a5; }
-        .toast-info { background: var(--purple-light); color: var(--purple-deep); border: 2px solid var(--purple); }
+        .input-field{width:100%;padding:12px 16px;border:2.5px solid var(--purple-light);border-radius:12px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;background:var(--surface2);color:var(--text);outline:none;transition:border-color .2s;}
+        .input-field:focus{border-color:var(--purple);}
 
-        /* ─── SCREENS ─── */
-        .screen { display: none; }
-        .screen.active { display: block; }
+        .divider{display:flex;align-items:center;gap:12px;margin:20px 0;}
+        .divider-line{flex:1;height:1.5px;background:var(--purple-light);}
+        .divider-text{font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;}
 
-        /* ─── LANDING PAGE ─── */
-        #screen-landing {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-        }
-        .landing-card {
-            max-width: 440px;
-            width: 100%;
-            padding: 40px 36px;
-            position: relative;
-            overflow: hidden;
-        }
-        .landing-deco { position: absolute; font-size: 80px; opacity: 0.08; pointer-events: none; }
-        .landing-title { font-family: 'Baloo 2', cursive; font-size: 26px; font-weight: 800; color: var(--purple-deep); text-align: center; line-height: 1.2; }
-        .landing-sub { text-align: center; font-size: 13px; color: var(--text-soft); margin-top: 6px; font-weight: 600; }
-        .emoji-hero { font-size: 60px; text-align: center; display: block; margin-bottom: 16px; animation: float 3s ease-in-out infinite; }
+        .admin-drawer{display:none;margin-top:16px;padding:20px;background:var(--purple-light);border-radius:14px;border:2px solid var(--purple);}
+        .admin-drawer.open{display:block;animation:slide-up .3s ease;}
 
-        @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-        @keyframes pop-in { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-        @keyframes slide-up { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-        @keyframes shimmer { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
+        /* HEADER */
+        #main-header{position:sticky;top:0;z-index:100;background:rgba(240,234,255,.92);backdrop-filter:blur(16px);border-bottom:2px solid rgba(182,157,248,.3);padding:12px 20px;}
+        .header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+        .header-logo{display:flex;align-items:center;gap:10px;}
+        .header-logo-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--purple-dark));display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 12px rgba(124,92,191,.35);}
+        .header-title{font-family:'Baloo 2',cursive;font-size:16px;font-weight:800;color:var(--purple-deep);line-height:1.1;}
+        .header-sub{font-size:10px;color:var(--text-soft);font-weight:600;}
+        .user-chip{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;background:var(--purple-light);font-size:12px;font-weight:700;color:var(--purple-deep);border:2px solid var(--purple);}
+        .header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
 
-        .btn-primary {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 14px;
-            font-family: 'Nunito', sans-serif;
-            font-size: 15px;
-            font-weight: 800;
-            cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(124,92,191,0.3); }
-        .btn-primary:active { transform: scale(0.97); }
-        .btn-purple { background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%); color: white; }
-        .btn-pink { background: linear-gradient(135deg, #f9c4d0 0%, var(--pink-dark) 100%); color: white; }
-        .btn-yellow { background: linear-gradient(135deg, var(--yellow) 0%, var(--yellow-dark) 100%); color: var(--text); }
-        .btn-green { background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%); color: white; }
-        .btn-ghost { background: var(--purple-light); color: var(--purple-deep); }
-        .btn-sm { padding: 8px 16px; font-size: 13px; border-radius: 10px; }
+        /* LAYOUT */
+        #main-app{display:none;}
+        #main-app.visible{display:block;}
+        .app-body{max-width:1200px;margin:0 auto;padding:20px;display:grid;grid-template-columns:1fr 340px;gap:20px;}
+        @media(max-width:900px){.app-body{grid-template-columns:1fr;}}
 
-        .input-field {
-            width: 100%;
-            padding: 12px 16px;
-            border: 2.5px solid var(--purple-light);
-            border-radius: 12px;
-            font-family: 'Nunito', sans-serif;
-            font-size: 14px;
-            font-weight: 600;
-            background: var(--surface2);
-            color: var(--text);
-            outline: none;
-            transition: border-color 0.2s;
-        }
-        .input-field:focus { border-color: var(--purple); }
+        /* CHAR BAR */
+        .char-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 18px;margin-bottom:16px;}
+        .char-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:700;transition:all .3s cubic-bezier(.34,1.56,.64,1);border:2px solid transparent;}
+        .char-chip.active{transform:scale(1.08);box-shadow:0 4px 12px rgba(0,0,0,.12);}
+        .char-chip.inactive{background:#f3eeff;color:var(--text-muted);opacity:.6;}
 
-        .divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; }
-        .divider-line { flex: 1; height: 1.5px; background: var(--purple-light); }
-        .divider-text { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+        /* COMIC FRAME */
+        .comic-frame{padding:28px;position:relative;min-height:600px;display:flex;flex-direction:column;}
+        .comic-frame-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+        .page-badge{font-family:'Baloo 2',cursive;font-size:13px;font-weight:700;color:var(--purple-dark);background:var(--purple-light);padding:5px 14px;border-radius:20px;}
+        .narration-box{background:linear-gradient(135deg,#fff9e6,#fffbf0);border:2.5px solid var(--yellow-dark);border-radius:14px;padding:14px 18px;margin-bottom:18px;position:relative;}
+        .narration-label{position:absolute;top:-10px;left:14px;background:var(--yellow-dark);color:#fff;font-size:10px;font-weight:800;padding:2px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;}
+        .narration-text{font-size:14px;font-weight:600;color:#7c5500;line-height:1.6;margin-top:4px;}
 
-        .admin-drawer { display: none; margin-top: 16px; padding: 20px; background: var(--purple-light); border-radius: 14px; border: 2px solid var(--purple); }
-        .admin-drawer.open { display: block; animation: slide-up 0.3s ease; }
+        /* ILLUSTRATION BOX */
+        .illustration-box{border-radius:16px;overflow:hidden;height:280px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;position:relative;border:3px solid rgba(182,157,248,.4);}
+        .illustration-box.has-img{background:#f0eaff;}
+        .illustration-box.no-img{background:linear-gradient(135deg,var(--purple-light) 0%,var(--pink) 50%,var(--yellow) 100%);}
+        .illus-emoji-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;gap:10px;}
+        .illustration-emoji{font-size:72px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.12));animation:float 3s ease-in-out infinite;}
+        .illustration-img{width:100%;height:100%;object-fit:cover;display:block;}
+        .illustration-desc{position:absolute;bottom:0;left:0;right:0;padding:10px 14px;background:linear-gradient(to top,rgba(45,27,105,.75),transparent);color:#fff;font-size:11px;font-weight:600;text-align:center;}
 
-        /* ─── MAIN APP HEADER ─── */
-        #main-header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(240,234,255,0.92);
-            backdrop-filter: blur(16px);
-            border-bottom: 2px solid rgba(182,157,248,0.3);
-            padding: 12px 20px;
-        }
-        .header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-        .header-logo { display: flex; align-items: center; gap: 10px; }
-        .header-logo-icon { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--purple), var(--purple-dark)); display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 4px 12px rgba(124,92,191,0.35); }
-        .header-title { font-family: 'Baloo 2', cursive; font-size: 16px; font-weight: 800; color: var(--purple-deep); line-height: 1.1; }
-        .header-sub { font-size: 10px; color: var(--text-soft); font-weight: 600; }
-        .user-chip { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 20px; background: var(--purple-light); font-size: 12px; font-weight: 700; color: var(--purple-deep); border: 2px solid var(--purple); }
-        .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        /* SPEECH BUBBLES */
+        .dialogues-wrap{display:flex;flex-direction:column;gap:12px;flex:1;}
+        .dialogue-row{display:flex;align-items:flex-start;gap:10px;animation:slide-up .4s ease;}
+        .dialogue-row.right{flex-direction:row-reverse;}
+        .avatar-circle{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.12);}
+        .bubble{max-width:72%;padding:10px 14px;border-radius:16px;position:relative;box-shadow:0 4px 12px rgba(0,0,0,.08);border:2px solid rgba(0,0,0,.06);}
+        .bubble-left{border-top-left-radius:4px;background:#fff;}
+        .bubble-right{border-top-right-radius:4px;background:var(--purple-light);}
+        .bubble-name{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+        .bubble-left .bubble-name{color:var(--purple-dark);}
+        .bubble-right .bubble-name{color:var(--purple-deep);}
+        .bubble-text{font-size:13px;font-weight:600;color:var(--text);line-height:1.5;}
 
-        /* ─── MAIN LAYOUT ─── */
-        #main-app { display: none; }
-        #main-app.visible { display: block; }
-        .app-body { max-width: 1200px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 1fr 340px; gap: 20px; }
-        @media (max-width: 900px) { .app-body { grid-template-columns: 1fr; } }
+        /* NAV */
+        .comic-nav{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;margin-top:12px;flex-wrap:wrap;gap:10px;}
+        .nav-center{display:flex;align-items:center;gap:10px;}
+        .page-dots{display:flex;gap:5px;}
+        .page-dot{width:8px;height:8px;border-radius:50%;background:var(--purple-light);transition:all .3s;cursor:pointer;}
+        .page-dot.active{width:20px;border-radius:4px;background:var(--purple);}
+        .page-counter-text{font-family:'Baloo 2',cursive;font-size:14px;font-weight:700;color:var(--purple-dark);}
+        .lock-notice{display:none;align-items:center;gap:10px;padding:12px 16px;background:#fff0f0;border:2px solid #fca5a5;border-radius:12px;margin-top:12px;font-size:13px;font-weight:600;color:#991b1b;}
+        .lock-notice.show{display:flex;}
 
-        /* ─── CHARACTER BAR ─── */
-        .char-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 18px; margin-bottom: 16px; }
-        .char-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 20px; font-size: 12px; font-weight: 700; transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1); border: 2px solid transparent; }
-        .char-chip.active { transform: scale(1.08); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
-        .char-chip.inactive { background: #f3eeff; color: var(--text-muted); opacity: 0.6; }
+        /* SIDEBAR */
+        .sidebar{display:flex;flex-direction:column;gap:16px;}
+        .sidebar-card{padding:20px;}
+        .sidebar-title{font-family:'Baloo 2',cursive;font-size:15px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+        .puzzle-title{font-size:13px;font-weight:800;color:var(--purple-deep);margin-bottom:4px;}
+        .puzzle-desc{font-size:12px;color:var(--text-soft);line-height:1.5;margin-bottom:12px;}
+        .choice-btn{width:100%;padding:10px 14px;border:2.5px solid var(--purple-light);border-radius:12px;background:#fff;font-family:'Nunito',sans-serif;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;text-align:left;margin-bottom:8px;transition:all .2s cubic-bezier(.34,1.56,.64,1);}
+        .choice-btn:hover{background:var(--purple-light);border-color:var(--purple);transform:translateX(4px);}
+        .choice-btn.correct{background:#d1fae5;border-color:var(--green-dark);color:#065f46;}
+        .choice-btn.wrong{background:#fee2e2;border-color:#fca5a5;animation:shake .3s;}
+        .completed-badge{display:flex;align-items:center;gap:8px;padding:12px;background:#d1fae5;border:2px solid var(--green-dark);border-radius:12px;font-size:12px;font-weight:700;color:#065f46;}
+        .chat-history{height:140px;overflow-y:auto;background:var(--surface2);border:2px solid var(--purple-light);border-radius:12px;padding:10px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px;}
+        .chat-msg{font-size:12px;font-weight:600;line-height:1.5;padding:8px 10px;border-radius:10px;}
+        .chat-msg.user{background:var(--purple-light);color:var(--purple-deep);align-self:flex-end;}
+        .chat-msg.ai{background:#fff9e6;color:#7c5500;border:1.5px solid var(--yellow);align-self:flex-start;}
+        .chat-input-row{display:flex;gap:8px;}
+        .vocab-item{padding:10px 12px;background:var(--surface2);border-radius:10px;border:1.5px solid var(--purple-light);margin-bottom:8px;}
+        .vocab-term{font-size:11px;font-weight:800;color:var(--purple-dark);text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px;}
+        .vocab-def{font-size:11px;color:var(--text-soft);line-height:1.4;}
 
-        /* ─── COMIC FRAME ─── */
-        .comic-frame { padding: 28px; position: relative; min-height: 600px; display: flex; flex-direction: column; }
-        .comic-frame-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-        .page-badge { font-family: 'Baloo 2', cursive; font-size: 13px; font-weight: 700; color: var(--purple-dark); background: var(--purple-light); padding: 5px 14px; border-radius: 20px; }
+        /* ADMIN OVERLAY */
+        #admin-panel-overlay{display:none;position:fixed;inset:0;background:rgba(240,234,255,.97);z-index:200;overflow-y:auto;padding:20px;}
+        #admin-panel-overlay.show{display:block;}
+        .admin-panel{max-width:1100px;margin:0 auto;}
+        .admin-header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;margin-bottom:20px;}
+        .admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+        @media(max-width:700px){.admin-grid{grid-template-columns:1fr;}}
+        .admin-section-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--purple-light);}
+        .select-field{width:100%;padding:10px 14px;border:2.5px solid var(--purple-light);border-radius:12px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:600;color:var(--text);background:#fff;outline:none;}
+        .select-field:focus{border-color:var(--purple);}
 
-        .narration-box { background: linear-gradient(135deg, #fff9e6 0%, #fffbf0 100%); border: 2.5px solid var(--yellow-dark); border-radius: 14px; padding: 14px 18px; margin-bottom: 18px; position: relative; }
-        .narration-label { position: absolute; top: -10px; left: 14px; background: var(--yellow-dark); color: white; font-size: 10px; font-weight: 800; padding: 2px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
-        .narration-text { font-size: 14px; font-weight: 600; color: #7c5500; line-height: 1.6; margin-top: 4px; }
+        /* PAGE GRID (admin) */
+        .page-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:18px;}
+        .pg-card{border-radius:12px;border:2.5px solid var(--purple-light);background:var(--surface2);cursor:pointer;overflow:hidden;transition:all .2s cubic-bezier(.34,1.56,.64,1);position:relative;}
+        .pg-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);}
+        .pg-card.selected{border-color:var(--purple-dark);box-shadow:0 0 0 3px rgba(124,92,191,.25);}
+        .pg-card-thumb{height:56px;display:flex;align-items:center;justify-content:center;font-size:26px;position:relative;}
+        .pg-card-thumb img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+        .pg-card-thumb .pg-emoji{position:relative;z-index:1;}
+        .pg-card-foot{padding:3px 5px 5px;text-align:center;}
+        .pg-card-num{font-family:'Baloo 2',cursive;font-size:11px;font-weight:800;color:var(--purple-deep);}
+        .pg-card-badge{position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:var(--green-dark);display:flex;align-items:center;justify-content:center;font-size:8px;display:none;}
+        .pg-card-badge.has-img{display:flex;}
 
-        /* ─── ILLUSTRATION ─── */
-        .illustration-box { border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, var(--purple-light) 0%, var(--pink) 50%, var(--yellow) 100%); height: 260px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; position: relative; border: 3px solid rgba(182,157,248,0.4); }
-        .illustration-emoji { font-size: 72px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.12)); animation: float 3s ease-in-out infinite; }
-        .illustration-desc { position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 14px; background: linear-gradient(to top, rgba(45,27,105,0.7), transparent); color: white; font-size: 11px; font-weight: 600; text-align: center; }
-        .illustration-img { width: 100%; height: 100%; object-fit: cover; }
+        /* DROP ZONE */
+        .drop-zone{border:2.5px dashed var(--purple);border-radius:14px;background:var(--purple-light);padding:18px;text-align:center;cursor:pointer;transition:all .2s;position:relative;}
+        .drop-zone.drag-over{background:rgba(182,157,248,.3);border-color:var(--purple-dark);}
+        .drop-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+        .drop-zone-icon{font-size:30px;margin-bottom:6px;}
+        .drop-zone-text{font-size:12px;font-weight:700;color:var(--purple-deep);}
+        .drop-zone-sub{font-size:10px;color:var(--text-muted);margin-top:2px;}
 
-        /* ─── SPEECH BUBBLES ─── */
-        .dialogues-wrap { display: flex; flex-direction: column; gap: 12px; flex: 1; }
-        .dialogue-row { display: flex; align-items: flex-start; gap: 10px; animation: slide-up 0.4s ease; }
-        .dialogue-row.right { flex-direction: row-reverse; }
-        .avatar-circle { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; border: 3px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.12); }
-        .bubble { max-width: 72%; padding: 10px 14px; border-radius: 16px; position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border: 2px solid rgba(0,0,0,0.06); }
-        .bubble-left { border-top-left-radius: 4px; background: white; }
-        .bubble-right { border-top-right-radius: 4px; background: var(--purple-light); }
-        .bubble-name { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
-        .bubble-left .bubble-name { color: var(--purple-dark); }
-        .bubble-right .bubble-name { color: var(--purple-deep); }
-        .bubble-text { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.5; }
+        /* IMAGE PREVIEW (admin) */
+        .img-preview-box{border-radius:12px;overflow:hidden;border:2px solid var(--purple-light);height:140px;display:flex;align-items:center;justify-content:center;background:var(--surface2);position:relative;margin-bottom:10px;}
+        .img-preview-box img{width:100%;height:100%;object-fit:cover;}
+        .img-preview-placeholder{color:var(--text-muted);font-size:12px;font-weight:600;text-align:center;}
+        .img-preview-box .remove-img-btn{position:absolute;top:6px;right:6px;background:rgba(239,68,68,.9);color:#fff;border:none;border-radius:50%;width:24px;height:24px;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:900;}
 
-        /* ─── NAVIGATION ─── */
-        .comic-nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; margin-top: 16px; flex-wrap: wrap; gap: 10px; }
-        .nav-center { display: flex; align-items: center; gap: 10px; }
-        .page-dots { display: flex; gap: 5px; }
-        .page-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--purple-light); transition: all 0.3s; }
-        .page-dot.active { width: 20px; border-radius: 4px; background: var(--purple); }
-        .page-counter-text { font-family: 'Baloo 2', cursive; font-size: 14px; font-weight: 700; color: var(--purple-dark); }
+        .progress-bar{height:5px;background:var(--purple-light);border-radius:3px;margin:6px 0;overflow:hidden;}
+        .progress-fill{height:100%;background:var(--purple);border-radius:3px;width:0;transition:width .3s;}
 
-        .lock-notice { display: none; align-items: center; gap: 10px; padding: 12px 16px; background: #fff0f0; border: 2px solid #fca5a5; border-radius: 12px; margin-top: 12px; font-size: 13px; font-weight: 600; color: #991b1b; }
-        .lock-notice.show { display: flex; }
+        /* STUDENT TABLE */
+        .results-table{width:100%;border-collapse:collapse;font-size:12px;}
+        .results-table th{padding:10px 12px;background:var(--purple-light);color:var(--purple-deep);font-weight:800;text-align:left;}
+        .results-table th:first-child{border-radius:10px 0 0 10px;}
+        .results-table th:last-child{border-radius:0 10px 10px 0;}
+        .results-table td{padding:10px 12px;border-bottom:1.5px solid var(--purple-light);color:var(--text-soft);font-weight:600;}
+        .results-table tr:hover td{background:var(--surface2);}
+        .badge-status{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+        .badge-pass{background:#d1fae5;color:#065f46;}
+        .badge-pend{background:#fef3c7;color:#92400e;}
 
-        /* ─── RIGHT SIDEBAR ─── */
-        .sidebar { display: flex; flex-direction: column; gap: 16px; }
-        .sidebar-card { padding: 20px; }
-        .sidebar-title { font-family: 'Baloo 2', cursive; font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+        /* VICTORY */
+        #victory-modal{display:none;position:fixed;inset:0;z-index:300;background:rgba(45,27,105,.5);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px;}
+        #victory-modal.show{display:flex;}
+        .victory-card{max-width:400px;width:100%;padding:40px 36px;text-align:center;animation:pop-in .5s cubic-bezier(.34,1.56,.64,1);}
+        .victory-icon{font-size:72px;display:block;margin-bottom:16px;animation:float 2s ease-in-out infinite;}
 
-        /* ─── PUZZLE AREA ─── */
-        .puzzle-title { font-size: 13px; font-weight: 800; color: var(--purple-deep); margin-bottom: 4px; }
-        .puzzle-desc { font-size: 12px; color: var(--text-soft); line-height: 1.5; margin-bottom: 12px; }
-        .choice-btn { width: 100%; padding: 10px 14px; border: 2.5px solid var(--purple-light); border-radius: 12px; background: white; font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer; text-align: left; margin-bottom: 8px; transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1); }
-        .choice-btn:hover { background: var(--purple-light); border-color: var(--purple); transform: translateX(4px); }
-        .choice-btn:active { transform: scale(0.97); }
-        .choice-btn.correct { background: #d1fae5; border-color: var(--green-dark); color: #065f46; }
-        .choice-btn.wrong { background: #fee2e2; border-color: #fca5a5; animation: shake 0.3s; }
-        .completed-badge { display: flex; align-items: center; gap: 8px; padding: 12px; background: #d1fae5; border: 2px solid var(--green-dark); border-radius: 12px; font-size: 12px; font-weight: 700; color: #065f46; }
-
-        @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-
-        /* ─── AI CHAT ─── */
-        .chat-history { height: 140px; overflow-y: auto; background: var(--surface2); border: 2px solid var(--purple-light); border-radius: 12px; padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
-        .chat-msg { font-size: 12px; font-weight: 600; line-height: 1.5; padding: 8px 10px; border-radius: 10px; }
-        .chat-msg.user { background: var(--purple-light); color: var(--purple-deep); align-self: flex-end; }
-        .chat-msg.ai { background: #fff9e6; color: #7c5500; border: 1.5px solid var(--yellow); align-self: flex-start; }
-        .chat-input-row { display: flex; gap: 8px; }
-
-        /* ─── VOCAB CARD ─── */
-        .vocab-item { padding: 10px 12px; background: var(--surface2); border-radius: 10px; border: 1.5px solid var(--purple-light); margin-bottom: 8px; }
-        .vocab-term { font-size: 11px; font-weight: 800; color: var(--purple-dark); text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 2px; }
-        .vocab-def { font-size: 11px; color: var(--text-soft); line-height: 1.4; }
-
-        /* ─── ADMIN PANEL ─── */
-        #admin-panel-overlay { display: none; position: fixed; inset: 0; background: rgba(240,234,255,0.97); z-index: 200; overflow-y: auto; padding: 20px; }
-        #admin-panel-overlay.show { display: block; }
-        .admin-panel { max-width: 1100px; margin: 0 auto; }
-        .admin-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; margin-bottom: 20px; }
-        .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        @media (max-width: 700px) { .admin-grid { grid-template-columns: 1fr; } }
-        .admin-section-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid var(--purple-light); }
-        .file-input-styled { width: 100%; padding: 10px; border: 2.5px dashed var(--purple); border-radius: 12px; background: var(--purple-light); font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 600; color: var(--purple-deep); cursor: pointer; }
-        .preview-box { margin-top: 10px; border-radius: 12px; overflow: hidden; border: 2px solid var(--purple-light); }
-        .select-field { width: 100%; padding: 10px 14px; border: 2.5px solid var(--purple-light); border-radius: 12px; font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 600; color: var(--text); background: white; outline: none; }
-        .select-field:focus { border-color: var(--purple); }
-
-        /* ─── STUDENT RESULTS TABLE ─── */
-        .results-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-        .results-table th { padding: 10px 12px; background: var(--purple-light); color: var(--purple-deep); font-weight: 800; text-align: left; }
-        .results-table th:first-child { border-radius: 10px 0 0 10px; }
-        .results-table th:last-child { border-radius: 0 10px 10px 0; }
-        .results-table td { padding: 10px 12px; border-bottom: 1.5px solid var(--purple-light); color: var(--text-soft); font-weight: 600; }
-        .results-table tr:hover td { background: var(--surface2); }
-
-        /* ─── VICTORY MODAL ─── */
-        #victory-modal { display: none; position: fixed; inset: 0; z-index: 300; background: rgba(45,27,105,0.5); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 20px; }
-        #victory-modal.show { display: flex; }
-        .victory-card { max-width: 400px; width: 100%; padding: 40px 36px; text-align: center; animation: pop-in 0.5s cubic-bezier(0.34,1.56,0.64,1); }
-        .victory-icon { font-size: 72px; display: block; margin-bottom: 16px; animation: float 2s ease-in-out infinite; }
-
-        /* ─── UTIL ─── */
-        label { display: block; font-size: 12px; font-weight: 700; color: var(--text-soft); margin-bottom: 5px; }
-        .mt-1 { margin-top: 6px; }
-        .mt-2 { margin-top: 12px; }
-        .mt-3 { margin-top: 18px; }
-        .gap-2 { gap: 10px; }
-        .flex { display: flex; }
-        .flex-1 { flex: 1; }
-        .text-center { text-align: center; }
-        .hidden { display: none !important; }
-        .pulse { animation: shimmer 2s ease-in-out infinite; }
-        .badge-status { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
-        .badge-pass { background: #d1fae5; color: #065f46; }
-        .badge-pend { background: #fef3c7; color: #92400e; }
-
-        /* ─── SCROLLBAR ─── */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: var(--purple-light); border-radius: 3px; }
-        ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 3px; }
+        label{display:block;font-size:12px;font-weight:700;color:var(--text-soft);margin-bottom:5px;}
+        .mt-2{margin-top:12px;}.flex{display:flex;}.flex-1{flex:1;}.gap-2{gap:10px;}.text-center{text-align:center;}.hidden{display:none!important;}.pulse{animation:shimmer 2s ease-in-out infinite;}
+        ::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:var(--purple-light);border-radius:3px;}::-webkit-scrollbar-thumb{background:var(--purple);border-radius:3px;}
     </style>
 </head>
 <body>
 
-<!-- TOAST -->
 <div id="toast-container"></div>
 
-<!-- ═══════════════════ LANDING PAGE ═══════════════════ -->
+<!-- ══════════════ LANDING ══════════════ -->
 <div id="screen-landing">
     <div class="landing-card clay">
         <span class="landing-deco" style="top:-20px;right:-20px;">🌴</span>
         <span class="landing-deco" style="bottom:-10px;left:-10px;">🍛</span>
-        
         <span class="emoji-hero">🌸</span>
         <h1 class="landing-title">Serunya Belajar Megibung<br>Bersama Made & Teman-Teman</h1>
         <p class="landing-sub">E-Komik Edukatif Interaktif · Karangasem, Bali</p>
-
-        <div style="margin-top: 28px;">
+        <div style="margin-top:28px;">
             <label>Nama Siswa / Pengguna</label>
             <input type="text" id="student-name-input" class="input-field" placeholder="Ketik nama lengkap Anda..." style="margin-bottom:12px;">
-            <button class="btn-primary btn-purple" id="btn-login-student">
-                🚀 Mulai Belajar Megibung
-            </button>
+            <button class="btn btn-purple" id="btn-login-student">🚀 Mulai Belajar Megibung</button>
         </div>
-
-        <div class="divider">
-            <div class="divider-line"></div>
-            <span class="divider-text">Atau</span>
-            <div class="divider-line"></div>
-        </div>
-
+        <div class="divider"><div class="divider-line"></div><span class="divider-text">Atau</span><div class="divider-line"></div></div>
         <div style="text-align:center;">
-            <button id="btn-trigger-admin" style="background:none;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--purple-dark);text-decoration:underline;">
-                🔑 Masuk Sebagai Guru / Admin
-            </button>
+            <button id="btn-trigger-admin" style="background:none;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--purple-dark);text-decoration:underline;">🔑 Masuk Sebagai Guru / Admin</button>
         </div>
-
         <div id="admin-drawer" class="admin-drawer">
             <label>Sandi Akses Admin</label>
             <input type="password" id="admin-pass-input" class="input-field" placeholder="Ketik sandi admin..." style="margin-bottom:10px;">
             <div class="flex gap-2">
-                <button class="btn-primary btn-ghost btn-sm flex-1" id="btn-cancel-admin">Batal</button>
-                <button class="btn-primary btn-purple btn-sm flex-1" id="btn-login-admin">Masuk Admin</button>
+                <button class="btn btn-ghost btn-sm flex-1" id="btn-cancel-admin">Batal</button>
+                <button class="btn btn-purple btn-sm flex-1" id="btn-login-admin">Masuk Admin</button>
             </div>
             <p style="margin-top:8px;text-align:center;font-size:11px;color:var(--text-muted);">Gunakan sandi: <strong>admin123</strong></p>
         </div>
     </div>
 </div>
 
-<!-- ═══════════════════ MAIN APP ═══════════════════ -->
+<!-- ══════════════ MAIN APP ══════════════ -->
 <div id="main-app">
-
-    <!-- HEADER -->
     <div id="main-header">
         <div class="header-inner">
             <div class="header-logo">
@@ -353,71 +254,53 @@
             </div>
             <div class="header-actions">
                 <div class="user-chip" id="user-chip">👤 Tamu</div>
-                <button class="btn-primary btn-sm" id="btn-admin-panel" style="display:none;background:linear-gradient(135deg,#fde68a,#f59e0b);color:#7c5500;width:auto;padding:7px 14px;" onclick="openAdminPanel()">⚙️ Panel Guru</button>
-                <button class="btn-primary btn-sm btn-ghost" onclick="doLogout()" style="width:auto;padding:7px 14px;">Keluar</button>
+                <button class="btn btn-sm" id="btn-admin-panel" style="display:none;background:linear-gradient(135deg,#fde68a,#f59e0b);color:#7c5500;width:auto;padding:7px 14px;" onclick="openAdminPanel()">⚙️ Panel Guru</button>
+                <button class="btn btn-sm btn-ghost" onclick="doLogout()" style="width:auto;padding:7px 14px;">Keluar</button>
             </div>
         </div>
     </div>
 
-    <!-- BODY -->
     <div class="app-body">
-        <!-- LEFT: COMIC -->
+        <!-- LEFT -->
         <div>
-            <!-- Character Bar -->
-            <div class="clay char-bar" id="char-bar" style="margin-bottom:16px;"></div>
-
-            <!-- Comic Frame -->
+            <div class="clay char-bar" id="char-bar"></div>
             <div class="clay comic-frame">
                 <div class="comic-frame-header">
                     <div class="page-badge" id="comic-page-title">Halaman 1 · Hari Istimewa</div>
                     <div style="font-size:20px;">🌸</div>
                 </div>
-
                 <div class="narration-box">
                     <div class="narration-label">Narasi</div>
                     <p class="narration-text" id="narration-text">Memuat...</p>
                 </div>
-
-                <div class="illustration-box" id="illustration-box">
-                    <div id="illustration-inner" style="display:flex;flex-direction:column;align-items:center;gap:10px;">
-                        <span class="illustration-emoji" id="illustration-emoji">🏘️</span>
-                    </div>
-                    <div class="illustration-desc" id="illustration-desc">Memuat ilustrasi...</div>
+                <!-- ILLUSTRATION BOX -->
+                <div class="illustration-box no-img" id="illustration-box">
+                    <div id="illus-content" class="illus-emoji-wrap"></div>
+                    <div class="illustration-desc" id="illustration-desc"></div>
                 </div>
-
                 <div class="dialogues-wrap" id="dialogues-wrap"></div>
-
-                <div class="lock-notice" id="lock-notice">
-                    🔒 <span>Selesaikan tantangan di kanan untuk melanjutkan!</span>
-                </div>
+                <div class="lock-notice" id="lock-notice">🔒 <span>Selesaikan tantangan di kanan untuk melanjutkan!</span></div>
             </div>
-
-            <!-- Navigation -->
-            <div class="clay comic-nav" style="margin-top:12px;">
-                <button class="btn-primary btn-ghost btn-sm" id="btn-first" onclick="jumpToPage(0)" style="width:auto;padding:8px 14px;">⏮ Awal</button>
-                
+            <div class="clay comic-nav">
+                <button class="btn btn-ghost btn-sm" onclick="jumpToPage(0)" style="width:auto;padding:8px 14px;">⏮ Awal</button>
                 <div class="nav-center">
-                    <button class="btn-primary btn-ghost btn-sm" id="btn-prev" onclick="prevPage()" style="width:auto;padding:8px 16px;">← Sebelum</button>
+                    <button class="btn btn-ghost btn-sm" id="btn-prev" onclick="prevPage()" style="width:auto;padding:8px 16px;">← Sebelum</button>
                     <div>
                         <div class="page-counter-text text-center" id="page-counter-text">1 / 10</div>
                         <div class="page-dots" id="page-dots"></div>
                     </div>
-                    <button class="btn-primary btn-yellow btn-sm" id="btn-next" onclick="nextPage()" style="width:auto;padding:8px 16px;">Selanjutnya →</button>
+                    <button class="btn btn-yellow btn-sm" id="btn-next" onclick="nextPage()" style="width:auto;padding:8px 16px;">Selanjutnya →</button>
                 </div>
-
                 <div style="font-size:11px;color:var(--text-muted);font-weight:600;">← → keyboard</div>
             </div>
         </div>
 
-        <!-- RIGHT: SIDEBAR -->
+        <!-- RIGHT -->
         <div class="sidebar">
-            <!-- Puzzle -->
             <div class="clay sidebar-card">
                 <div class="sidebar-title" style="color:var(--purple-deep);">🎮 Tantangan Adat</div>
                 <div id="puzzle-area"></div>
             </div>
-
-            <!-- AI Chat -->
             <div class="clay sidebar-card" style="background:linear-gradient(135deg,#fffbf0,#fff9e6);border:2.5px solid var(--yellow);">
                 <div class="sidebar-title" style="color:#7c5500;">✨ Tanya Kakek Wayan AI</div>
                 <p style="font-size:11px;color:#a07040;margin-bottom:10px;line-height:1.5;">Tanyakan apa saja tentang adat Megibung atau budaya Karangasem!</p>
@@ -426,18 +309,14 @@
                 </div>
                 <div class="chat-input-row">
                     <input type="text" id="chat-input" class="input-field flex-1" placeholder="Tanya kakek..." style="margin-bottom:0;">
-                    <button class="btn-primary btn-sm" id="btn-send-chat" style="width:auto;white-space:nowrap;background:linear-gradient(135deg,#fde68a,#f59e0b);color:#7c5500;">Kirim ✨</button>
+                    <button class="btn btn-sm" id="btn-send-chat" style="width:auto;white-space:nowrap;background:linear-gradient(135deg,#fde68a,#f59e0b);color:#7c5500;">Kirim ✨</button>
                 </div>
                 <div id="chat-loading" class="pulse hidden" style="font-size:11px;color:#a07040;margin-top:8px;font-weight:700;">⏳ Kakek sedang berpikir...</div>
             </div>
-
-            <!-- Vocabulary -->
             <div class="clay sidebar-card">
                 <div class="sidebar-title" style="color:var(--purple-deep);">📖 Kamus Budaya</div>
                 <div id="vocab-area"></div>
             </div>
-
-            <!-- Learning Note -->
             <div class="clay sidebar-card" style="background:linear-gradient(135deg,#f0fff4,#d1fae5);border:2px solid var(--green-dark);">
                 <div class="sidebar-title" style="color:#065f46;">🌟 Catatan Edukasi</div>
                 <p style="font-size:12px;color:#047857;line-height:1.6;font-weight:600;">Siswa mengidentifikasi tata krama sosial, nilai keadilan, kesetaraan, dan rasa hormat kepada generasi tetua melalui tradisi luhur Megibung.</p>
@@ -446,853 +325,452 @@
     </div>
 </div>
 
-<!-- ═══════════════════ ADMIN PANEL OVERLAY ═══════════════════ -->
+<!-- ══════════════ ADMIN PANEL ══════════════ -->
 <div id="admin-panel-overlay">
     <div class="admin-panel">
         <div class="clay admin-header">
             <div>
                 <div style="font-family:'Baloo 2',cursive;font-size:20px;font-weight:800;color:var(--purple-deep);">⚙️ Panel Kontrol Guru & Admin</div>
-                <div style="font-size:12px;color:var(--text-soft);margin-top:2px;">Kelola visual, unggah ilustrasi, dan pantau progress siswa</div>
+                <div style="font-size:12px;color:var(--text-soft);margin-top:2px;">Unggah ilustrasi per halaman & pantau progress siswa</div>
             </div>
             <div class="flex gap-2">
-                <button class="btn-primary btn-ghost btn-sm" onclick="closeAdminPanel()" style="width:auto;padding:8px 16px;">📖 Kembali Ke Komik</button>
-                <button class="btn-primary btn-sm" onclick="doLogout()" style="width:auto;padding:8px 16px;background:linear-gradient(135deg,#fca5a5,#ef4444);color:white;">Keluar 🚪</button>
+                <button class="btn btn-ghost btn-sm" onclick="closeAdminPanel()" style="width:auto;padding:8px 16px;">📖 Kembali ke Komik</button>
+                <button class="btn btn-sm" onclick="doLogout()" style="width:auto;padding:8px 16px;background:linear-gradient(135deg,#fca5a5,#ef4444);color:#fff;">Keluar 🚪</button>
             </div>
         </div>
 
         <div class="admin-grid">
-            <!-- Visual Customization -->
+            <!-- LEFT: Illustration Manager -->
             <div class="clay" style="padding:24px;">
-                <div class="admin-section-title">🖼️ Kustomisasi Ilustrasi Per Halaman</div>
-                
-                <label>Pilih Halaman</label>
-                <select id="admin-select-page" class="select-field" style="margin-bottom:14px;">
-                    <option value="1">Halaman 1 - Hari yang Istimewa</option>
-                    <option value="2">Halaman 2 - Rasa Penasaran I Luh</option>
-                    <option value="3">Halaman 3 - Bertemu Kakek Wayan</option>
-                    <option value="4">Halaman 4 - Sejarah Megibung</option>
-                    <option value="5">Halaman 5 - Saat Megibung Dimulai</option>
-                    <option value="6">Halaman 6 - Nilai Kebersamaan</option>
-                    <option value="7">Halaman 7 - Saling Membantu</option>
-                    <option value="8">Halaman 8 - Pelajaran Berharga</option>
-                    <option value="9">Halaman 9 - Pesan Generasi Muda</option>
-                    <option value="10">Halaman 10 - Penutup</option>
-                </select>
+                <div class="admin-section-title">🖼️ Ilustrasi Per Halaman</div>
 
-                <label>Deskripsi Ilustrasi</label>
-                <input type="text" id="admin-illus-desc" class="input-field" placeholder="Deskripsi gambar..." style="margin-bottom:14px;">
+                <!-- PAGE GRID -->
+                <p style="font-size:11px;color:var(--text-muted);font-weight:600;margin-bottom:10px;">Klik halaman untuk mengatur ilustrasinya. Ikon ✅ berarti sudah ada gambar kustom.</p>
+                <div class="page-grid" id="admin-page-grid"></div>
 
-                <label>Ikon Emoji</label>
-                <input type="text" id="admin-illus-emoji" class="input-field" placeholder="🏘️🍲" style="margin-bottom:14px;">
+                <!-- EDIT FORM -->
+                <div id="admin-edit-form" style="background:var(--surface2);border-radius:14px;border:2px solid var(--purple-light);padding:16px;">
+                    <div style="font-family:'Baloo 2',cursive;font-size:14px;font-weight:800;color:var(--purple-deep);margin-bottom:12px;" id="admin-form-title">📄 Halaman 1 — Hari yang Istimewa</div>
 
-                <label>Unggah Gambar (JPG/PNG)</label>
-                <input type="file" id="admin-illus-file" accept=".jpg,.jpeg,.png" class="file-input-styled" style="margin-bottom:10px;">
-                <div id="admin-illus-preview" class="preview-box hidden"></div>
-                
-                <div id="admin-illus-progress" class="hidden" style="height:4px;background:var(--purple-light);border-radius:2px;margin:8px 0;">
-                    <div id="admin-illus-progress-fill" style="height:100%;background:var(--purple);border-radius:2px;width:0;transition:width 0.3s;"></div>
-                </div>
+                    <!-- Preview current illustration -->
+                    <label>Pratinjau Ilustrasi Saat Ini</label>
+                    <div class="img-preview-box" id="admin-img-preview">
+                        <div class="img-preview-placeholder">🖼️<br><span style="font-size:10px;">Belum ada gambar kustom</span></div>
+                    </div>
 
-                <div class="flex gap-2 mt-2">
-                    <button class="btn-primary btn-ghost btn-sm flex-1" id="btn-admin-reset-illus">🔄 Reset Default</button>
-                    <button class="btn-primary btn-sm flex-1" id="btn-admin-save-illus" style="background:linear-gradient(135deg,var(--green),var(--green-dark));color:white;">💾 Simpan</button>
-                </div>
+                    <!-- Drop zone upload -->
+                    <label>Upload Gambar Baru (JPG / PNG · maks 2 MB)</label>
+                    <div class="drop-zone" id="admin-drop-zone">
+                        <input type="file" id="admin-illus-file" accept=".jpg,.jpeg,.png">
+                        <div class="drop-zone-icon">📁</div>
+                        <div class="drop-zone-text">Klik atau seret gambar ke sini</div>
+                        <div class="drop-zone-sub">Gambar akan otomatis dikompresi</div>
+                    </div>
+                    <div class="progress-bar hidden" id="admin-prog-wrap"><div class="progress-fill" id="admin-prog-fill"></div></div>
 
-                <div style="margin-top:20px;border-top:2px solid var(--purple-light);padding-top:16px;">
-                    <div class="admin-section-title">🔄 Reset Semua</div>
-                    <button class="btn-primary btn-sm" id="btn-admin-reset-all" style="width:100%;background:linear-gradient(135deg,#fee2e2,#fca5a5);color:#991b1b;">⚠️ Reset Semua Ilustrasi ke Default</button>
+                    <div style="margin-top:12px;">
+                        <label>Deskripsi Ilustrasi</label>
+                        <input type="text" id="admin-illus-desc" class="input-field" placeholder="Deskripsi gambar...">
+                    </div>
+                    <div style="margin-top:10px;">
+                        <label>Ikon Emoji (jika tanpa gambar)</label>
+                        <input type="text" id="admin-illus-emoji" class="input-field" placeholder="🏘️🍲">
+                    </div>
+
+                    <div class="flex gap-2 mt-2">
+                        <button class="btn btn-ghost btn-sm flex-1" id="btn-admin-reset-illus">🔄 Reset Halaman Ini</button>
+                        <button class="btn btn-sm flex-1" id="btn-admin-save-illus" style="background:linear-gradient(135deg,var(--green),var(--green-dark));color:#fff;">💾 Simpan</button>
+                    </div>
+                    <div style="margin-top:14px;padding-top:12px;border-top:2px solid var(--purple-light);">
+                        <button class="btn btn-sm" id="btn-admin-reset-all" style="width:100%;background:linear-gradient(135deg,#fee2e2,#fca5a5);color:#991b1b;">⚠️ Reset Semua Ilustrasi ke Default</button>
+                    </div>
                 </div>
             </div>
 
-            <!-- Student Results -->
+            <!-- RIGHT: Student Results -->
             <div class="clay" style="padding:24px;">
                 <div class="admin-section-title">📊 Progress Siswa (Realtime)</div>
                 <div style="overflow-x:auto;border-radius:12px;border:2px solid var(--purple-light);">
                     <table class="results-table">
-                        <thead>
-                            <tr>
-                                <th>Nama Siswa</th>
-                                <th>Halaman</th>
-                                <th>Tantangan</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody id="results-tbody">
-                            <tr><td colspan="4" style="text-align:center;padding:20px;color:var(--text-muted);">Menunggu aktivitas siswa...</td></tr>
-                        </tbody>
+                        <thead><tr><th>Nama Siswa</th><th>Halaman</th><th>Tantangan</th><th>Status</th></tr></thead>
+                        <tbody id="results-tbody"><tr><td colspan="4" style="text-align:center;padding:20px;color:var(--text-muted);">Menunggu aktivitas siswa...</td></tr></tbody>
                     </table>
                 </div>
-
                 <div style="margin-top:16px;padding:16px;background:var(--surface2);border-radius:14px;border:2px solid var(--purple-light);">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                         <span style="font-size:13px;font-weight:800;color:var(--purple-deep);">✨ Evaluasi AI</span>
-                        <button class="btn-primary btn-sm btn-yellow" id="btn-ai-analyze" style="width:auto;padding:7px 14px;">Analisis PjBL</button>
+                        <button class="btn btn-sm btn-yellow" id="btn-ai-analyze" style="width:auto;padding:7px 14px;">Analisis PjBL</button>
                     </div>
                     <p style="font-size:11px;color:var(--text-soft);line-height:1.5;margin-bottom:10px;">Gunakan AI untuk menganalisis perkembangan kognitif dan karakter sosial seluruh siswa.</p>
                     <div id="ai-eval-loading" class="pulse hidden" style="font-size:12px;color:var(--purple-dark);font-weight:700;">⏳ AI sedang menganalisis data...</div>
-                    <div id="ai-eval-result" class="hidden" style="font-size:12px;color:var(--text-soft);line-height:1.6;white-space:pre-wrap;max-height:200px;overflow-y:auto;background:white;padding:12px;border-radius:10px;border:1.5px solid var(--purple-light);margin-top:8px;"></div>
+                    <div id="ai-eval-result" class="hidden" style="font-size:12px;color:var(--text-soft);line-height:1.6;white-space:pre-wrap;max-height:200px;overflow-y:auto;background:#fff;padding:12px;border-radius:10px;border:1.5px solid var(--purple-light);margin-top:8px;"></div>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- ═══════════════════ VICTORY MODAL ═══════════════════ -->
+<!-- ══════════════ VICTORY MODAL ══════════════ -->
 <div id="victory-modal">
     <div class="clay victory-card">
         <span class="victory-icon">🏆</span>
         <h2 style="font-family:'Baloo 2',cursive;font-size:28px;font-weight:800;color:var(--purple-deep);">SELAMAT!</h2>
         <p style="font-size:14px;color:var(--text-soft);margin:12px 0 24px;line-height:1.6;">Kamu berhasil menyelesaikan seluruh petualangan Megibung Karangasem! 🌸</p>
         <div style="background:var(--purple-light);border-radius:14px;padding:16px;margin-bottom:20px;border:2px solid var(--purple);">
-            <div style="font-size:11px;font-weight:800;color:var(--purple-dark);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Sertifikat Pendidikan</div>
+            <div style="font-size:11px;font-weight:800;color:var(--purple-dark);text-transform:uppercase;margin-bottom:4px;">Sertifikat Pendidikan</div>
             <div style="font-size:16px;font-weight:800;color:var(--purple-deep);">Pelestari Warisan Adat Karangasem</div>
         </div>
-        <button class="btn-primary btn-purple" onclick="closeVictory()">Teruskan Membaca 📖</button>
+        <button class="btn btn-purple" onclick="closeVictory()">Teruskan Membaca 📖</button>
     </div>
 </div>
 
 <script>
-// ─── AUDIO ───
-const synth = {
-    ctx: null,
-    init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); },
-    beep(freq, type, dur, vol) {
-        this.init();
-        if (this.ctx.state === 'suspended') this.ctx.resume();
-        const osc = this.ctx.createOscillator();
-        const g = this.ctx.createGain();
-        osc.type = type || 'sine';
-        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
-        g.gain.setValueAtTime(vol || 0.1, this.ctx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + dur);
-        osc.connect(g); g.connect(this.ctx.destination);
-        osc.start(); osc.stop(this.ctx.currentTime + dur);
-    },
-    success() { [523,659,783,880].forEach((f,i) => setTimeout(() => this.beep(f,'triangle',0.3,0.12), i*80)); },
-    error() { this.beep(220,'sawtooth',0.3,0.15); setTimeout(() => this.beep(180,'sawtooth',0.3,0.15), 100); },
-    flip() { this.beep(150,'triangle',0.15,0.15); setTimeout(() => this.beep(300,'sine',0.2,0.1), 50); },
-    gong() { this.beep(82,'sine',1.5,0.35); this.beep(165,'triangle',1.2,0.18); }
-};
+// ─── SYNTH ───
+const synth={ctx:null,init(){if(!this.ctx)this.ctx=new(window.AudioContext||window.webkitAudioContext);},beep(f,t,d,v){this.init();if(this.ctx.state==='suspended')this.ctx.resume();const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=t||'sine';o.frequency.setValueAtTime(f,this.ctx.currentTime);g.gain.setValueAtTime(v||.1,this.ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,this.ctx.currentTime+d);o.connect(g);g.connect(this.ctx.destination);o.start();o.stop(this.ctx.currentTime+d);},success(){[523,659,783,880].forEach((f,i)=>setTimeout(()=>this.beep(f,'triangle',.3,.12),i*80));},error(){this.beep(220,'sawtooth',.3,.15);setTimeout(()=>this.beep(180,'sawtooth',.3,.15),100);},flip(){this.beep(150,'triangle',.15,.15);setTimeout(()=>this.beep(300,'sine',.2,.1),50);},gong(){this.beep(82,'sine',1.5,.35);this.beep(165,'triangle',1.2,.18);}};
 
 // ─── TOAST ───
-function toast(msg, type='success') {
-    const el = document.createElement('div');
-    el.className = `toast toast-${type}`;
-    el.innerHTML = (type==='success'?'✨':type==='error'?'⚠️':'ℹ️') + ' ' + msg;
-    document.getElementById('toast-container').appendChild(el);
-    setTimeout(() => el.classList.add('show'), 30);
-    setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 300); }, 3500);
-}
+function toast(msg,type='success'){const el=document.createElement('div');el.className=`toast toast-${type}`;el.innerHTML=(type==='success'?'✨':type==='error'?'⚠️':'ℹ️')+' '+msg;document.getElementById('toast-container').appendChild(el);setTimeout(()=>el.classList.add('show'),30);setTimeout(()=>{el.classList.remove('show');setTimeout(()=>el.remove(),300);},3500);}
 
 // ─── COMIC DATA ───
-const COMIC_PAGES = [
-    { page:1, title:"Hari yang Istimewa",
-      narration:"Pagi itu, suasana desa di Karangasem terlihat ramai. Warga sedang mempersiapkan sebuah acara adat.",
-      defaultEmoji:"🏘️🍲🎋", defaultDesc:"Warga membawa makanan dan menghias balai banjar",
-      dialogues:[
-        {char:"I Luh",text:"Wah, ramai sekali! Ada acara apa ya?",side:"left"},
-        {char:"Wayan",text:"Aku dengar hari ini ada tradisi Megibung!",side:"right"},
-        {char:"I Luh",text:"Megibung? Apa itu?",side:"left"}
-      ],
-      puzzle:{type:"intro",title:"Sambutan Megibung!",desc:"Ketuk lonceng desa (Kulkul) untuk menyambut pagi dan memulai petualangan!",done:false},
-      vocab:[{t:"Karangasem",d:"Kabupaten di ujung timur Pulau Bali tempat lahirnya tradisi Megibung."},{t:"Banjar",d:"Balai pertemuan warga adat di Bali, pusat aktivitas sosial kemasyarakatan."}]
-    },
-    { page:2, title:"Rasa Penasaran I Luh",
-      narration:"I Luh dan Wayan melihat banyak orang tua memasak bersama.",
-      defaultEmoji:"👨‍🍳🍢🥘🍚", defaultDesc:"Bapak-bapak memasak lawar, sate, dan ibu-ibu memasak nasi",
-      dialogues:[
-        {char:"I Luh",text:"Kenapa semua memasak bersama?",side:"left"},
-        {char:"Wayan",text:"Karena makanan ini akan dinikmati bersama saat Megibung.",side:"right"},
-        {char:"I Luh",text:"Menarik sekali!",side:"left"}
-      ],
-      puzzle:{type:"ingredients",title:"Bahan Masakan Tradisional",desc:"Temukan bahan khas Bali dengan memilih bumbu rahasia yang tepat!",done:false},
-      vocab:[{t:"Lawar",d:"Campuran sayuran, daging cincang, dan bumbu rempah kelapa tradisional."},{t:"Sate Lilit",d:"Sate khas Bali yang dililitkan pada batang serai atau bambu."}]
-    },
-    { page:3, title:"Bertemu Kakek Wayan",
-      narration:"I Luh menemui Kakek Wayan untuk mengetahui lebih banyak tentang Megibung.",
-      defaultEmoji:"🧓🤗🌾", defaultDesc:"Kakek duduk sambil tersenyum",
-      dialogues:[
-        {char:"I Luh",text:"Kakek, apa itu Megibung?",side:"left"},
-        {char:"Kakek Wayan",text:"Megibung adalah tradisi makan bersama yang sudah diwariskan sejak lama di Karangasem.",side:"right"},
-        {char:"Wayan",text:"Jadi semua orang makan bersama?",side:"left"},
-        {char:"Kakek Wayan",text:"Betul. Semua duduk melingkar dan menikmati makanan bersama-sama.",side:"right"}
-      ],
-      puzzle:{type:"trivia",title:"Asal Kata Megibung",desc:"Dari manakah kata Megibung berasal secara bahasa?",done:false,
-        choices:[
-          {text:"A. Makan sendiri-sendiri secara sunyi",correct:false},
-          {text:"B. Berbagi dari tempat makan yang sama",correct:true},
-          {text:"C. Menyimpan makanan di lumbung padi",correct:false}
-        ]},
-      vocab:[{t:"Gibung",d:"Kata dasar yang berarti berbagi dengan porsi adil, atau berkumpul makan melingkar."},{t:"Kakek Wayan",d:"Sesepuh adat yang bijaksana, mewariskan aturan tradisi kepada cucu-cucunya."}]
-    },
-    { page:4, title:"Sejarah Megibung",
-      narration:"Kakek mulai bercerita tentang asal-usul Megibung.",
-      defaultEmoji:"👑🏰📜", defaultDesc:"Ilustrasi suasana zaman dahulu",
-      dialogues:[
-        {char:"Kakek Wayan",text:"Dahulu, tradisi ini diperkenalkan oleh Raja Karangasem untuk mempererat persaudaraan.",side:"right"},
-        {char:"I Luh",text:"Berarti Megibung sudah ada sejak lama ya, Kek?",side:"left"},
-        {char:"Kakek Wayan",text:"Ya, dan sampai sekarang masih dilestarikan.",side:"right"}
-      ],
-      puzzle:{type:"trivia",title:"Siapa Raja Karangasem?",desc:"Megibung dipopulerkan sekitar tahun 1692 oleh Raja Karangasem. Siapakah beliau?",done:false,
-        choices:[
-          {text:"A. I Gusti Anglurah Ketut Karangasem",correct:true},
-          {text:"B. Raja Hayam Wuruk Majapahit",correct:false},
-          {text:"C. Sri Kesari Warmadewa",correct:false}
-        ]},
-      vocab:[{t:"I Gusti Anglurah Ketut Karangasem",d:"Raja bijaksana yang memelopori Megibung untuk menyatukan prajurit tanpa membedakan status kasta."}]
-    },
-    { page:5, title:"Saat Megibung Dimulai",
-      narration:"Warga mulai duduk berkelompok membentuk lingkaran.",
-      defaultEmoji:"🔄🍛🧑‍🤝‍🧑", defaultDesc:"Satu kelompok duduk melingkar bersama",
-      dialogues:[
-        {char:"I Luh",text:"Ayo kita duduk bersama.",side:"left"},
-        {char:"Wayan",text:"Wah, semua makan dari tempat yang sama!",side:"right"},
-        {char:"Gusti Ayu",text:"Seru sekali! Ayo Mbok Gek dan Bli De gabung bersama kami.",side:"left"},
-        {char:"Mbok Gek & Bli De",text:"Ayooo!",side:"right"},
-        {char:"Wayan",text:"Kakek ayo bergabung bersama kami juga.",side:"left"},
-        {char:"Kakek Wayan",text:"Nggih, ayo.",side:"right"},
-        {char:"Made",text:"Aku ikut! Seru sekali!",side:"left"}
-      ],
-      puzzle:{type:"trivia",title:"Aturan Duduk Megibung",desc:"Siapakah yang harus duduk di tempat paling utama (Sela Kehormatan) dalam lingkaran Megibung?",done:false,
-        choices:[
-          {text:"A. Anak-anak yang paling muda",correct:false},
-          {text:"B. Sesepuh / orang yang paling tua",correct:true},
-          {text:"C. Siapa saja yang datang pertama",correct:false}
-        ]},
-      vocab:[{t:"Gibungan",d:"Satu paket wadah anyaman yang berisi nasi beserta lauk pauk porsi lengkap."},{t:"Sela",d:"Posisi duduk dalam kelompok Megibung. Tempat paling utama untuk tokoh tertua."}]
-    },
-    { page:6, title:"Belajar Nilai Kebersamaan",
-      narration:"Kakek menjelaskan makna Megibung kepada anak-anak.",
-      defaultEmoji:"🧠❤️🤝", defaultDesc:"Kakek menerangkan dengan bijak",
-      dialogues:[
-        {char:"Kakek Wayan",text:"Megibung mengajarkan kita untuk saling menghargai.",side:"right"},
-        {char:"Wayan",text:"Karena semua mendapat bagian yang sama?",side:"left"},
-        {char:"Kakek Wayan",text:"Benar sekali.",side:"right"},
-        {char:"I Luh",text:"Juga mengajarkan kerja sama dan persaudaraan.",side:"left"}
-      ],
-      puzzle:{type:"trivia",title:"Detektor Nilai Luhur",desc:"Pilihlah tindakan yang mencerminkan etika Megibung yang luhur dan sopan!",done:false,
-        choices:[
-          {text:"A. Menyisakan sisa lauk sesuka hati",correct:false},
-          {text:"B. Saling berbagi lauk secara ramah dan rukun",correct:true},
-          {text:"C. Mengambil porsi orang lain dengan rakus",correct:false}
-        ]},
-      vocab:[{t:"Kesetaraan",d:"Semua golongan duduk di hamparan yang sama menikmati hidangan tanpa jarak."}]
-    },
-    { page:7, title:"Saling Membantu",
-      narration:"Saat makan, Made kesulitan mengambil lauk yang jauh. Gusti Ayu segera membantu.",
-      defaultEmoji:"🍢🤲😊", defaultDesc:"Gusti Ayu membantu mengambilkan lauk",
-      dialogues:[
-        {char:"Made",text:"Gusti Ayu, bisakah kamu membantuku mengambil sate?",side:"left"},
-        {char:"Gusti Ayu",text:"Tentu Made, ini untukmu. Semangat kebersamaan!",side:"right"},
-        {char:"Kakek Wayan",text:"Nah, itulah semangat Megibung, saling membantu.",side:"right"}
-      ],
-      puzzle:{type:"math",title:"Matematika Sate Lilit",desc:"Ada 24 tusuk sate di nampan untuk 8 orang. Berapakah porsi adil per orang?",done:false},
-      vocab:[{t:"Saling Asah, Asih, Asuh",d:"Filsafat Bali: saling mendidik, saling menyayangi, dan saling melindungi."}]
-    },
-    { page:8, title:"Pelajaran Berharga",
-      narration:"Acara Megibung selesai. Semua terlihat bahagia.",
-      defaultEmoji:"😊🍽️✨", defaultDesc:"Anak-anak dan warga tersenyum puas",
-      dialogues:[
-        {char:"Wayan",text:"Sekarang aku tahu bahwa Megibung bukan hanya tentang makan bersama.",side:"left"},
-        {char:"I Luh",text:"Tetapi juga tentang kebersamaan.",side:"right"},
-        {char:"Gusti Ayu",text:"Dan saling menghormati.",side:"left"}
-      ],
-      puzzle:{type:"trivia",title:"Menjaga Kebersihan",desc:"Setelah selesai makan, apa langkah terbaik yang harus dilakukan bersama?",done:false,
-        choices:[
-          {text:"A. Membiarkan piring kotor berserakan",correct:false},
-          {text:"B. Membuang sampah ke parit",correct:false},
-          {text:"C. Mengumpulkan sisa daun pisang dan merapikan banjar",correct:true}
-        ]},
-      vocab:[{t:"Bungkus Daun",d:"Wadah sisa makanan organik yang ditaruh rapi agar area bale banjar tetap bersih."}]
-    },
-    { page:9, title:"Pesan untuk Generasi Muda",
-      narration:"Kakek memberikan pesan kepada anak-anak.",
-      defaultEmoji:"🧓💬🌟", defaultDesc:"Kakek Wayan berbicara dengan penuh kasih",
-      dialogues:[
-        {char:"Kakek Wayan",text:"Anak-anak, budaya adalah warisan yang sangat berharga.",side:"right"},
-        {char:"Wayan",text:"Kami akan menjaga dan melestarikannya, Kek.",side:"left"},
-        {char:"Kakek Wayan",text:"Bagus sekali. Budaya akan tetap hidup jika generasi muda mencintainya.",side:"right"}
-      ],
-      puzzle:{type:"trivia",title:"Warisan Budaya",desc:"Mengapa generasi muda harus menjaga kelestarian tradisi seperti Megibung?",done:false,
-        choices:[
-          {text:"A. Agar tidak punah tergerus zaman",correct:true},
-          {text:"B. Agar bisa dipamerkan di sosial media",correct:false},
-          {text:"C. Karena dipaksa oleh guru di sekolah",correct:false}
-        ]},
-      vocab:[{t:"Generasi Penerus",d:"Anak-anak muda yang memegang kunci kelangsungan adat agar tidak tergerus modernisasi."}]
-    },
-    { page:10, title:"Penutup",
-      narration:"Wayan dan teman-temannya pulang dengan hati gembira. Mereka bangga memiliki budaya Megibung sebagai warisan masyarakat Karangasem.",
-      defaultEmoji:"🏡🎉❤️", defaultDesc:"Suasana bahagia sambil melambaikan tangan",
-      dialogues:[
-        {char:"Wayan",text:"Aku akan menceritakan Megibung kepada teman-teman di sekolah.",side:"left"},
-        {char:"I Luh",text:"Aku juga!",side:"right"},
-        {char:"Made",text:"Ayo lestarikan budaya Karangasem!",side:"left"},
-        {char:"Gusti Ayu",text:"Bersama kita jaga tradisi!",side:"right"},
-        {char:"Warga Desa",text:"Ayo lestarikan budaya Karangasem!",side:"left"}
-      ],
-      puzzle:{type:"grad",title:"Kelulusan!",desc:"Kamu telah menyelesaikan semua 10 panel komik Megibung! Klaim sertifikat pelestari budayamu.",done:false},
-      vocab:[{t:"Lestari",d:"Keadaan budaya yang tetap hidup, berkembang, dan dijaga kesucian nilainya melintasi zaman."}]
-    }
+const COMIC_PAGES=[
+    {page:1,title:"Hari yang Istimewa",narration:"Pagi itu, suasana desa di Karangasem terlihat ramai. Warga sedang mempersiapkan sebuah acara adat.",defaultEmoji:"🏘️🍲🎋",defaultDesc:"Warga membawa makanan dan menghias balai banjar",dialogues:[{char:"I Luh",text:"Wah, ramai sekali! Ada acara apa ya?",side:"left"},{char:"Wayan",text:"Aku dengar hari ini ada tradisi Megibung!",side:"right"},{char:"I Luh",text:"Megibung? Apa itu?",side:"left"}],puzzle:{type:"intro",title:"Sambutan Megibung!",desc:"Ketuk lonceng desa (Kulkul) untuk menyambut pagi dan memulai petualangan!",done:false},vocab:[{t:"Karangasem",d:"Kabupaten di ujung timur Pulau Bali tempat lahirnya tradisi Megibung."},{t:"Banjar",d:"Balai pertemuan warga adat di Bali, pusat aktivitas sosial kemasyarakatan."}]},
+    {page:2,title:"Rasa Penasaran I Luh",narration:"I Luh dan Wayan melihat banyak orang tua memasak bersama.",defaultEmoji:"👨‍🍳🍢🥘🍚",defaultDesc:"Bapak-bapak memasak lawar, sate, dan ibu-ibu memasak nasi",dialogues:[{char:"I Luh",text:"Kenapa semua memasak bersama?",side:"left"},{char:"Wayan",text:"Karena makanan ini akan dinikmati bersama saat Megibung.",side:"right"},{char:"I Luh",text:"Menarik sekali!",side:"left"}],puzzle:{type:"ingredients",title:"Bahan Masakan Tradisional",desc:"Temukan bahan khas Bali dengan memilih bumbu rahasia yang tepat!",done:false},vocab:[{t:"Lawar",d:"Campuran sayuran, daging cincang, dan bumbu rempah kelapa tradisional."},{t:"Sate Lilit",d:"Sate khas Bali yang dililitkan pada batang serai atau bambu."}]},
+    {page:3,title:"Bertemu Kakek Wayan",narration:"I Luh menemui Kakek Wayan untuk mengetahui lebih banyak tentang Megibung.",defaultEmoji:"🧓🤗🌾",defaultDesc:"Kakek duduk sambil tersenyum",dialogues:[{char:"I Luh",text:"Kakek, apa itu Megibung?",side:"left"},{char:"Kakek Wayan",text:"Megibung adalah tradisi makan bersama yang sudah diwariskan sejak lama di Karangasem.",side:"right"},{char:"Wayan",text:"Jadi semua orang makan bersama?",side:"left"},{char:"Kakek Wayan",text:"Betul. Semua duduk melingkar dan menikmati makanan bersama-sama.",side:"right"}],puzzle:{type:"trivia",title:"Asal Kata Megibung",desc:"Dari manakah kata Megibung berasal secara bahasa?",done:false,choices:[{text:"A. Makan sendiri-sendiri secara sunyi",correct:false},{text:"B. Berbagi dari tempat makan yang sama",correct:true},{text:"C. Menyimpan makanan di lumbung padi",correct:false}]},vocab:[{t:"Gibung",d:"Kata dasar yang berarti berbagi dengan porsi adil, atau berkumpul makan melingkar."},{t:"Kakek Wayan",d:"Sesepuh adat yang bijaksana, mewariskan aturan tradisi kepada cucu-cucunya."}]},
+    {page:4,title:"Sejarah Megibung",narration:"Kakek mulai bercerita tentang asal-usul Megibung.",defaultEmoji:"👑🏰📜",defaultDesc:"Ilustrasi suasana zaman dahulu",dialogues:[{char:"Kakek Wayan",text:"Dahulu, tradisi ini diperkenalkan oleh Raja Karangasem untuk mempererat persaudaraan.",side:"right"},{char:"I Luh",text:"Berarti Megibung sudah ada sejak lama ya, Kek?",side:"left"},{char:"Kakek Wayan",text:"Ya, dan sampai sekarang masih dilestarikan.",side:"right"}],puzzle:{type:"trivia",title:"Siapa Raja Karangasem?",desc:"Megibung dipopulerkan sekitar tahun 1692 oleh Raja Karangasem. Siapakah beliau?",done:false,choices:[{text:"A. I Gusti Anglurah Ketut Karangasem",correct:true},{text:"B. Raja Hayam Wuruk Majapahit",correct:false},{text:"C. Sri Kesari Warmadewa",correct:false}]},vocab:[{t:"I Gusti Anglurah Ketut Karangasem",d:"Raja bijaksana yang memelopori Megibung untuk menyatukan prajurit tanpa membedakan status kasta."}]},
+    {page:5,title:"Saat Megibung Dimulai",narration:"Warga mulai duduk berkelompok membentuk lingkaran.",defaultEmoji:"🔄🍛🧑‍🤝‍🧑",defaultDesc:"Satu kelompok duduk melingkar bersama",dialogues:[{char:"I Luh",text:"Ayo kita duduk bersama.",side:"left"},{char:"Wayan",text:"Wah, semua makan dari tempat yang sama!",side:"right"},{char:"Gusti Ayu",text:"Seru sekali! Ayo Mbok Gek dan Bli De gabung bersama kami.",side:"left"},{char:"Mbok Gek & Bli De",text:"Ayooo!",side:"right"},{char:"Wayan",text:"Kakek ayo bergabung bersama kami juga.",side:"left"},{char:"Kakek Wayan",text:"Nggih, ayo.",side:"right"},{char:"Made",text:"Aku ikut! Seru sekali!",side:"left"}],puzzle:{type:"trivia",title:"Aturan Duduk Megibung",desc:"Siapakah yang harus duduk di tempat paling utama (Sela Kehormatan) dalam lingkaran Megibung?",done:false,choices:[{text:"A. Anak-anak yang paling muda",correct:false},{text:"B. Sesepuh / orang yang paling tua",correct:true},{text:"C. Siapa saja yang datang pertama",correct:false}]},vocab:[{t:"Gibungan",d:"Satu paket wadah anyaman yang berisi nasi beserta lauk pauk porsi lengkap."},{t:"Sela",d:"Posisi duduk dalam kelompok Megibung. Tempat paling utama untuk tokoh tertua."}]},
+    {page:6,title:"Belajar Nilai Kebersamaan",narration:"Kakek menjelaskan makna Megibung kepada anak-anak.",defaultEmoji:"🧠❤️🤝",defaultDesc:"Kakek menerangkan dengan bijak",dialogues:[{char:"Kakek Wayan",text:"Megibung mengajarkan kita untuk saling menghargai.",side:"right"},{char:"Wayan",text:"Karena semua mendapat bagian yang sama?",side:"left"},{char:"Kakek Wayan",text:"Benar sekali.",side:"right"},{char:"I Luh",text:"Juga mengajarkan kerja sama dan persaudaraan.",side:"left"}],puzzle:{type:"trivia",title:"Detektor Nilai Luhur",desc:"Pilihlah tindakan yang mencerminkan etika Megibung yang luhur dan sopan!",done:false,choices:[{text:"A. Menyisakan sisa lauk sesuka hati",correct:false},{text:"B. Saling berbagi lauk secara ramah dan rukun",correct:true},{text:"C. Mengambil porsi orang lain dengan rakus",correct:false}]},vocab:[{t:"Kesetaraan",d:"Semua golongan duduk di hamparan yang sama menikmati hidangan tanpa jarak."}]},
+    {page:7,title:"Saling Membantu",narration:"Saat makan, Made kesulitan mengambil lauk yang jauh. Gusti Ayu segera membantu.",defaultEmoji:"🍢🤲😊",defaultDesc:"Gusti Ayu membantu mengambilkan lauk",dialogues:[{char:"Made",text:"Gusti Ayu, bisakah kamu membantuku mengambil sate?",side:"left"},{char:"Gusti Ayu",text:"Tentu Made, ini untukmu. Semangat kebersamaan!",side:"right"},{char:"Kakek Wayan",text:"Nah, itulah semangat Megibung, saling membantu.",side:"right"}],puzzle:{type:"math",title:"Matematika Sate Lilit",desc:"Ada 24 tusuk sate di nampan untuk 8 orang. Berapakah porsi adil per orang?",done:false},vocab:[{t:"Saling Asah, Asih, Asuh",d:"Filsafat Bali: saling mendidik, saling menyayangi, dan saling melindungi."}]},
+    {page:8,title:"Pelajaran Berharga",narration:"Acara Megibung selesai. Semua terlihat bahagia.",defaultEmoji:"😊🍽️✨",defaultDesc:"Anak-anak dan warga tersenyum puas",dialogues:[{char:"Wayan",text:"Sekarang aku tahu bahwa Megibung bukan hanya tentang makan bersama.",side:"left"},{char:"I Luh",text:"Tetapi juga tentang kebersamaan.",side:"right"},{char:"Gusti Ayu",text:"Dan saling menghormati.",side:"left"}],puzzle:{type:"trivia",title:"Menjaga Kebersihan",desc:"Setelah selesai makan, apa langkah terbaik yang harus dilakukan bersama?",done:false,choices:[{text:"A. Membiarkan piring kotor berserakan",correct:false},{text:"B. Membuang sampah ke parit",correct:false},{text:"C. Mengumpulkan sisa daun pisang dan merapikan banjar",correct:true}]},vocab:[{t:"Bungkus Daun",d:"Wadah sisa makanan organik yang ditaruh rapi agar area bale banjar tetap bersih."}]},
+    {page:9,title:"Pesan untuk Generasi Muda",narration:"Kakek memberikan pesan kepada anak-anak.",defaultEmoji:"🧓💬🌟",defaultDesc:"Kakek Wayan berbicara dengan penuh kasih",dialogues:[{char:"Kakek Wayan",text:"Anak-anak, budaya adalah warisan yang sangat berharga.",side:"right"},{char:"Wayan",text:"Kami akan menjaga dan melestarikannya, Kek.",side:"left"},{char:"Kakek Wayan",text:"Bagus sekali. Budaya akan tetap hidup jika generasi muda mencintainya.",side:"right"}],puzzle:{type:"trivia",title:"Warisan Budaya",desc:"Mengapa generasi muda harus menjaga kelestarian tradisi seperti Megibung?",done:false,choices:[{text:"A. Agar tidak punah tergerus zaman",correct:true},{text:"B. Agar bisa dipamerkan di sosial media",correct:false},{text:"C. Karena dipaksa oleh guru di sekolah",correct:false}]},vocab:[{t:"Generasi Penerus",d:"Anak-anak muda yang memegang kunci kelangsungan adat agar tidak tergerus modernisasi."}]},
+    {page:10,title:"Penutup",narration:"Wayan dan teman-temannya pulang dengan hati gembira. Mereka bangga memiliki budaya Megibung sebagai warisan masyarakat Karangasem.",defaultEmoji:"🏡🎉❤️",defaultDesc:"Suasana bahagia sambil melambaikan tangan",dialogues:[{char:"Wayan",text:"Aku akan menceritakan Megibung kepada teman-teman di sekolah.",side:"left"},{char:"I Luh",text:"Aku juga!",side:"right"},{char:"Made",text:"Ayo lestarikan budaya Karangasem!",side:"left"},{char:"Gusti Ayu",text:"Bersama kita jaga tradisi!",side:"right"},{char:"Warga Desa",text:"Ayo lestarikan budaya Karangasem!",side:"left"}],puzzle:{type:"grad",title:"Kelulusan!",desc:"Kamu telah menyelesaikan semua 10 panel komik Megibung! Klaim sertifikat pelestari budayamu.",done:false},vocab:[{t:"Lestari",d:"Keadaan budaya yang tetap hidup, berkembang, dan dijaga kesucian nilainya melintasi zaman."}]}
 ];
 
-const CHARS = {
-    "I Luh":         {bg:"linear-gradient(135deg,#f9c4d0,#e87fa0)",em:"👩🏽‍💼"},
-    "Wayan":         {bg:"linear-gradient(135deg,#bfdbfe,#3b82f6)",em:"👦🏽"},
-    "Gusti Ayu":     {bg:"linear-gradient(135deg,#e8deff,#9b7fe8)",em:"👩🏽‍🌾"},
-    "Made":          {bg:"linear-gradient(135deg,#fde68a,#f59e0b)",em:"👨🏽‍🍳"},
-    "Kakek Wayan":   {bg:"linear-gradient(135deg,#fed7aa,#f97316)",em:"👴🏽"},
-    "Mbok Gek":      {bg:"linear-gradient(135deg,#f9c4d0,#e87fa0)",em:"👩🏽"},
-    "Bli De":        {bg:"linear-gradient(135deg,#bbf7d0,#22c55e)",em:"👨🏽"},
-    "Mbok Gek & Bli De":{bg:"linear-gradient(135deg,#f9c4d0,#22c55e)",em:"👥"},
-    "Warga Desa":    {bg:"linear-gradient(135deg,#bfdbfe,#6ee7b7)",em:"🧑🏽‍🤝‍🧑🏽"}
-};
+const CHARS={"I Luh":{bg:"linear-gradient(135deg,#f9c4d0,#e87fa0)",em:"👩🏽‍💼"},"Wayan":{bg:"linear-gradient(135deg,#bfdbfe,#3b82f6)",em:"👦🏽"},"Gusti Ayu":{bg:"linear-gradient(135deg,#e8deff,#9b7fe8)",em:"👩🏽‍🌾"},"Made":{bg:"linear-gradient(135deg,#fde68a,#f59e0b)",em:"👨🏽‍🍳"},"Kakek Wayan":{bg:"linear-gradient(135deg,#fed7aa,#f97316)",em:"👴🏽"},"Mbok Gek":{bg:"linear-gradient(135deg,#f9c4d0,#e87fa0)",em:"👩🏽"},"Bli De":{bg:"linear-gradient(135deg,#bbf7d0,#22c55e)",em:"👨🏽"},"Mbok Gek & Bli De":{bg:"linear-gradient(135deg,#f9c4d0,#22c55e)",em:"👥"},"Warga Desa":{bg:"linear-gradient(135deg,#bfdbfe,#6ee7b7)",em:"🧑🏽‍🤝‍🧑🏽"}};
 
-// ─── APP STATE ───
-let currentUser = { name:'', role:'student' };
-let currentPage = 0;
-let customIllus = {}; // {pageNum: {desc,emoji,img}}
-let uploadedImgB64 = null;
-let studentsCache = [];
+// ─── STATE ───
+let currentUser={name:'',role:'student'};
+let currentPage=0;
+let customIllus={};
+let adminSelectedPage=1;
+let pendingImgB64=null;
+let studentsCache=[];
 
-// Load custom illustrations from localStorage
-function loadCustomIllus() {
-    try { customIllus = JSON.parse(localStorage.getItem('komikIlustrasi') || '{}'); } catch(e) { customIllus = {}; }
-}
-function saveCustomIllus() {
-    localStorage.setItem('komikIlustrasi', JSON.stringify(customIllus));
-}
+function loadCustomIllus(){try{customIllus=JSON.parse(localStorage.getItem('komikIlustrasi')||'{}');}catch(e){customIllus={};}}
+function saveCustomIllus(){localStorage.setItem('komikIlustrasi',JSON.stringify(customIllus));}
 
 // ─── LOGIN ───
-document.getElementById('btn-login-student').onclick = () => {
-    const name = document.getElementById('student-name-input').value.trim();
-    if (name.length < 2) { synth.error(); toast('Ketik nama lengkap Anda terlebih dahulu!','error'); return; }
-    currentUser = { name, role:'student' };
-    startApp();
+document.getElementById('btn-login-student').onclick=()=>{
+    const name=document.getElementById('student-name-input').value.trim();
+    if(name.length<2){synth.error();toast('Ketik nama lengkap Anda terlebih dahulu!','error');return;}
+    currentUser={name,role:'student'};startApp();
 };
-document.getElementById('btn-trigger-admin').onclick = () => {
-    const d = document.getElementById('admin-drawer');
-    d.classList.toggle('open');
-    synth.beep(350,'sine',0.1,0.1);
-};
-document.getElementById('btn-cancel-admin').onclick = () => {
-    document.getElementById('admin-drawer').classList.remove('open');
-};
-document.getElementById('btn-login-admin').onclick = () => {
-    const pass = document.getElementById('admin-pass-input').value;
-    if (pass !== 'admin123') { synth.error(); toast('Sandi salah!','error'); return; }
-    currentUser = { name:'Admin Guru', role:'admin' };
-    startApp();
+document.getElementById('btn-trigger-admin').onclick=()=>{document.getElementById('admin-drawer').classList.toggle('open');synth.beep(350,'sine',.1,.1);};
+document.getElementById('btn-cancel-admin').onclick=()=>{document.getElementById('admin-drawer').classList.remove('open');};
+document.getElementById('btn-login-admin').onclick=()=>{
+    if(document.getElementById('admin-pass-input').value!=='admin123'){synth.error();toast('Sandi salah!','error');return;}
+    currentUser={name:'Admin Guru',role:'admin'};startApp();
 };
 
-function startApp() {
+function startApp(){
     loadCustomIllus();
-    document.getElementById('screen-landing').style.display = 'none';
-    document.getElementById('main-app').style.display = 'block';
-    document.getElementById('user-chip').innerHTML = (currentUser.role==='admin'?'⚙️ Admin: ':'👤 Siswa: ') + currentUser.name;
-    if (currentUser.role==='admin') {
-        document.getElementById('btn-admin-panel').style.display='';
-    }
-    buildPageDots();
-    renderComicPage();
-    synth.gong();
+    document.getElementById('screen-landing').style.display='none';
+    document.getElementById('main-app').style.display='block';
+    document.getElementById('user-chip').innerHTML=(currentUser.role==='admin'?'⚙️ Admin: ':'👤 Siswa: ')+currentUser.name;
+    if(currentUser.role==='admin')document.getElementById('btn-admin-panel').style.display='';
+    buildPageDots();renderComicPage();synth.gong();
     toast(`Selamat datang, ${currentUser.name}! 🌸`,'success');
-    // Track student in localStorage
-    if (currentUser.role==='student') trackStudent();
+    if(currentUser.role==='student')trackStudent();
 }
 
-function doLogout() {
-    currentUser = {name:'',role:'student'};
-    currentPage = 0;
-    document.getElementById('main-app').style.display = 'none';
-    document.getElementById('screen-landing').style.display = 'flex';
-    document.getElementById('admin-drawer').classList.remove('open');
-    document.getElementById('btn-admin-panel').style.display = 'none';
-    document.getElementById('student-name-input').value = '';
-    document.getElementById('admin-pass-input').value = '';
-    closeAdminPanel();
-    toast('Berhasil keluar sesi.','info');
-}
+function doLogout(){currentUser={name:'',role:'student'};currentPage=0;document.getElementById('main-app').style.display='none';document.getElementById('screen-landing').style.display='flex';document.getElementById('admin-drawer').classList.remove('open');document.getElementById('btn-admin-panel').style.display='none';document.getElementById('student-name-input').value='';document.getElementById('admin-pass-input').value='';closeAdminPanel();toast('Berhasil keluar sesi.','info');}
 
-// ─── RENDER ───
-function renderComicPage() {
-    const p = COMIC_PAGES[currentPage];
+// ─── RENDER COMIC PAGE ───
+function renderComicPage(){
+    const p=COMIC_PAGES[currentPage];
+    document.getElementById('comic-page-title').textContent=`Halaman ${p.page} · ${p.title}`;
+    document.getElementById('narration-text').textContent=p.narration;
+    document.getElementById('page-counter-text').textContent=`${p.page} / 10`;
+    document.querySelectorAll('.page-dot').forEach((d,i)=>d.classList.toggle('active',i===currentPage));
 
-    // Title
-    document.getElementById('comic-page-title').textContent = `Halaman ${p.page} · ${p.title}`;
-    document.getElementById('narration-text').textContent = p.narration;
-    document.getElementById('page-counter-text').textContent = `${p.page} / 10`;
+    // ── ILLUSTRATION ──
+    const ci=customIllus[p.page];
+    const box=document.getElementById('illustration-box');
+    const content=document.getElementById('illus-content');
+    const desc=document.getElementById('illustration-desc');
+    content.innerHTML='';
 
-    // Dots
-    document.querySelectorAll('.page-dot').forEach((d,i) => {
-        d.classList.toggle('active', i===currentPage);
-    });
-
-    // Illustration
-    const pageKey = p.page;
-    const ci = customIllus[pageKey];
-    const illusBox = document.getElementById('illustration-box');
-    const inner = document.getElementById('illustration-inner');
-    inner.innerHTML = '';
-    
-    if (ci && ci.img) {
-        const img = document.createElement('img');
-        img.src = ci.img;
-        img.className = 'illustration-img';
-        img.onerror = () => { delete customIllus[pageKey].img; saveCustomIllus(); renderComicPage(); };
-        inner.appendChild(img);
-        document.getElementById('illustration-desc').textContent = ci.desc || p.defaultDesc;
+    if(ci && ci.img){
+        // Show uploaded image, filling the box
+        box.className='illustration-box has-img';
+        content.style.cssText='width:100%;height:100%;';
+        const img=document.createElement('img');
+        img.className='illustration-img';
+        img.src=ci.img;
+        img.alt=ci.desc||p.defaultDesc;
+        img.onerror=()=>{delete customIllus[p.page].img;saveCustomIllus();renderComicPage();toast('Gambar tidak dapat dimuat, dikembalikan ke default.','error');};
+        content.appendChild(img);
+        desc.textContent=ci.desc||p.defaultDesc;
     } else {
-        const emojiEl = document.createElement('span');
-        emojiEl.className = 'illustration-emoji';
-        emojiEl.textContent = (ci && ci.emoji) ? ci.emoji : p.defaultEmoji;
-        inner.appendChild(emojiEl);
-        document.getElementById('illustration-desc').textContent = (ci && ci.desc) ? ci.desc : p.defaultDesc;
+        // Show emoji
+        box.className='illustration-box no-img';
+        content.style.cssText='display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;gap:10px;';
+        const em=document.createElement('span');
+        em.className='illustration-emoji';
+        em.textContent=(ci&&ci.emoji)?ci.emoji:p.defaultEmoji;
+        content.appendChild(em);
+        desc.textContent=(ci&&ci.desc)?ci.desc:p.defaultDesc;
     }
 
-    // Character bar
-    renderCharBar(p);
-
-    // Dialogues
-    renderDialogues(p.dialogues);
-
-    // Puzzle
-    renderPuzzle(p);
-
-    // Vocab
-    renderVocab(p.vocab);
-
-    // Navigation locks
-    updateNavLocks(p);
+    renderCharBar(p);renderDialogues(p.dialogues);renderPuzzle(p);renderVocab(p.vocab);updateNavLocks(p);
 }
 
-function renderCharBar(p) {
-    const bar = document.getElementById('char-bar');
-    bar.innerHTML = '<span style="font-size:12px;font-weight:800;color:var(--text-muted);">Tokoh:</span>';
-    const active = new Set(p.dialogues.map(d => d.char));
-    
-    Object.keys(CHARS).forEach(name => {
-        if (name === 'Mbok Gek & Bli De' || name === 'Warga Desa') return;
-        const isActive = active.has(name) || (name==='Mbok Gek'&&active.has('Mbok Gek & Bli De')) || (name==='Bli De'&&active.has('Mbok Gek & Bli De')) || (active.has('Warga Desa'));
-        const chip = document.createElement('span');
-        chip.className = `char-chip ${isActive?'active':'inactive'}`;
-        chip.style.background = isActive ? CHARS[name].bg : '';
-        chip.style.color = isActive ? 'white' : '';
-        chip.style.border = isActive ? '2px solid rgba(255,255,255,0.4)' : '2px solid transparent';
-        chip.innerHTML = `${CHARS[name].em} ${name}`;
-        bar.appendChild(chip);
+function renderCharBar(p){
+    const bar=document.getElementById('char-bar');
+    bar.innerHTML='<span style="font-size:12px;font-weight:800;color:var(--text-muted);">Tokoh:</span>';
+    const active=new Set(p.dialogues.map(d=>d.char));
+    Object.keys(CHARS).forEach(name=>{
+        if(name==='Mbok Gek & Bli De'||name==='Warga Desa')return;
+        const isActive=active.has(name)||(name==='Mbok Gek'&&active.has('Mbok Gek & Bli De'))||(name==='Bli De'&&active.has('Mbok Gek & Bli De'))||active.has('Warga Desa');
+        const chip=document.createElement('span');
+        chip.className=`char-chip ${isActive?'active':'inactive'}`;
+        if(isActive){chip.style.background=CHARS[name].bg;chip.style.color='white';chip.style.border='2px solid rgba(255,255,255,.4)';}
+        chip.innerHTML=`${CHARS[name].em} ${name}`;bar.appendChild(chip);
     });
 }
 
-function renderDialogues(dialogues) {
-    const wrap = document.getElementById('dialogues-wrap');
-    wrap.innerHTML = '';
-    dialogues.forEach(d => {
-        const meta = CHARS[d.char] || {bg:'linear-gradient(135deg,#e8deff,#9b7fe8)',em:'🧑🏽'};
-        const row = document.createElement('div');
-        row.className = `dialogue-row ${d.side==='right'?'right':''}`;
-
-        const av = document.createElement('div');
-        av.className = 'avatar-circle';
-        av.style.background = meta.bg;
-        av.textContent = meta.em;
-
-        const bub = document.createElement('div');
-        bub.className = `bubble ${d.side==='left'?'bubble-left':'bubble-right'}`;
-        bub.innerHTML = `<div class="bubble-name">${d.char}</div><div class="bubble-text">${d.text}</div>`;
-
-        row.appendChild(av);
-        row.appendChild(bub);
-        wrap.appendChild(row);
+function renderDialogues(dialogues){
+    const wrap=document.getElementById('dialogues-wrap');wrap.innerHTML='';
+    dialogues.forEach(d=>{
+        const meta=CHARS[d.char]||{bg:'linear-gradient(135deg,#e8deff,#9b7fe8)',em:'🧑🏽'};
+        const row=document.createElement('div');row.className=`dialogue-row ${d.side==='right'?'right':''}`;
+        const av=document.createElement('div');av.className='avatar-circle';av.style.background=meta.bg;av.textContent=meta.em;
+        const bub=document.createElement('div');bub.className=`bubble ${d.side==='left'?'bubble-left':'bubble-right'}`;
+        bub.innerHTML=`<div class="bubble-name">${d.char}</div><div class="bubble-text">${d.text}</div>`;
+        row.appendChild(av);row.appendChild(bub);wrap.appendChild(row);
     });
 }
 
-function renderPuzzle(p) {
-    const area = document.getElementById('puzzle-area');
-    area.innerHTML = '';
-    const pz = p.puzzle;
-
-    const titleEl = document.createElement('div');
-    titleEl.className = 'puzzle-title';
-    titleEl.textContent = pz.title;
-    const descEl = document.createElement('div');
-    descEl.className = 'puzzle-desc';
-    descEl.textContent = pz.desc;
-    area.appendChild(titleEl);
-    area.appendChild(descEl);
-
-    if (pz.done) {
-        const badge = document.createElement('div');
-        badge.className = 'completed-badge';
-        badge.innerHTML = '✅ Tantangan selesai! Lanjutkan ke halaman berikutnya.';
-        area.appendChild(badge);
-        return;
-    }
-
-    if (pz.type === 'intro') {
-        const btn = document.createElement('button');
-        btn.className = 'btn-primary btn-purple';
-        btn.textContent = '🔔 Tabuh Kulkul!';
-        btn.onclick = () => { pz.done=true; synth.gong(); toast('Suara Kulkul menggema! Petualangan dibuka 🔔','success'); trackStudent(); renderComicPage(); };
-        area.appendChild(btn);
-    } else if (pz.type === 'trivia') {
-        pz.choices.forEach(c => {
-            const btn = document.createElement('button');
-            btn.className = 'choice-btn';
-            btn.textContent = c.text;
-            btn.onclick = () => {
-                if (c.correct) {
-                    pz.done=true; synth.success(); toast('Jawaban benar! 🎉','success'); trackStudent(); renderComicPage();
-                } else {
-                    synth.error(); btn.classList.add('wrong'); toast('Kurang tepat, coba lagi!','error');
-                    setTimeout(() => btn.classList.remove('wrong'), 600);
-                }
-            };
-            area.appendChild(btn);
-        });
-    } else if (pz.type === 'ingredients') {
-        const opts = [
-            {text:"Sambal Terasi Instan",correct:false},
-            {text:"Bumbu Rempah Base Gede 🌶️",correct:true},
-            {text:"Saus Keju Amerika",correct:false},
-            {text:"Garam & Kelapa Parut 🥥",correct:true}
-        ];
-        const g = document.createElement('div');
-        g.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:8px;';
-        opts.forEach(o => {
-            const btn = document.createElement('button');
-            btn.className = 'choice-btn';
-            btn.textContent = o.text;
-            btn.onclick = () => {
-                if (o.correct) {
-                    pz.done=true; synth.success(); toast('Bumbu rempah Bali terkumpul! 🌿','success'); trackStudent(); renderComicPage();
-                } else {
-                    synth.error(); btn.classList.add('wrong'); toast('Bahan itu tidak digunakan!','error');
-                    setTimeout(() => btn.classList.remove('wrong'), 600);
-                }
-            };
-            g.appendChild(btn);
-        });
-        area.appendChild(g);
-    } else if (pz.type === 'math') {
-        const row = document.createElement('div');
-        row.className = 'flex gap-2';
-        const inp = document.createElement('input');
-        inp.type = 'number';
-        inp.className = 'input-field flex-1';
-        inp.placeholder = 'Porsi per orang...';
-        inp.style.marginBottom = '0';
-        const btn = document.createElement('button');
-        btn.className = 'btn-primary btn-yellow btn-sm';
-        btn.textContent = 'Kirim';
-        btn.style.width = 'auto';
-        btn.onclick = () => {
-            if (parseInt(inp.value) === 3) {
-                pz.done=true; synth.success(); toast('Sempurna! 24 ÷ 8 = 3 sate per orang 🍢','success'); trackStudent(); renderComicPage();
-            } else {
-                synth.error(); toast('Coba lagi! Rumus: 24 ÷ 8 = ?','error');
-                inp.style.borderColor='#fca5a5';
-                setTimeout(() => inp.style.borderColor='', 800);
-            }
-        };
-        row.appendChild(inp); row.appendChild(btn);
-        area.appendChild(row);
-        const hint = document.createElement('div');
-        hint.style.cssText = 'font-size:11px;color:var(--text-muted);margin-top:8px;font-weight:600;';
-        hint.textContent = '💡 Rumus: Jumlah Sate (24) ÷ Anggota (8) = ?';
-        area.appendChild(hint);
-    } else if (pz.type === 'grad') {
-        const btn = document.createElement('button');
-        btn.className = 'btn-primary btn-purple';
-        btn.innerHTML = '🏆 Klaim Sertifikat Kebudayaan';
-        btn.onclick = () => {
-            pz.done=true; synth.success(); synth.gong(); trackStudent(true);
-            document.getElementById('victory-modal').classList.add('show');
-        };
-        area.appendChild(btn);
-    }
+function renderPuzzle(p){
+    const area=document.getElementById('puzzle-area');area.innerHTML='';
+    const pz=p.puzzle;
+    const tEl=document.createElement('div');tEl.className='puzzle-title';tEl.textContent=pz.title;
+    const dEl=document.createElement('div');dEl.className='puzzle-desc';dEl.textContent=pz.desc;
+    area.appendChild(tEl);area.appendChild(dEl);
+    if(pz.done){const b=document.createElement('div');b.className='completed-badge';b.innerHTML='✅ Tantangan selesai! Lanjutkan ke halaman berikutnya.';area.appendChild(b);return;}
+    if(pz.type==='intro'){const btn=document.createElement('button');btn.className='btn btn-purple';btn.textContent='🔔 Tabuh Kulkul!';btn.onclick=()=>{pz.done=true;synth.gong();toast('Suara Kulkul menggema! 🔔','success');trackStudent();renderComicPage();};area.appendChild(btn);}
+    else if(pz.type==='trivia'){pz.choices.forEach(c=>{const btn=document.createElement('button');btn.className='choice-btn';btn.textContent=c.text;btn.onclick=()=>{if(c.correct){pz.done=true;synth.success();toast('Jawaban benar! 🎉','success');trackStudent();renderComicPage();}else{synth.error();btn.classList.add('wrong');toast('Kurang tepat, coba lagi!','error');setTimeout(()=>btn.classList.remove('wrong'),600);}};area.appendChild(btn);});}
+    else if(pz.type==='ingredients'){const opts=[{text:"Sambal Terasi Instan",correct:false},{text:"Bumbu Rempah Base Gede 🌶️",correct:true},{text:"Saus Keju Amerika",correct:false},{text:"Garam & Kelapa Parut 🥥",correct:true}];const g=document.createElement('div');g.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;';opts.forEach(o=>{const btn=document.createElement('button');btn.className='choice-btn';btn.textContent=o.text;btn.onclick=()=>{if(o.correct){pz.done=true;synth.success();toast('Bumbu rempah Bali terkumpul! 🌿','success');trackStudent();renderComicPage();}else{synth.error();btn.classList.add('wrong');toast('Bahan itu tidak digunakan!','error');setTimeout(()=>btn.classList.remove('wrong'),600);}};g.appendChild(btn);});area.appendChild(g);}
+    else if(pz.type==='math'){const row=document.createElement('div');row.className='flex gap-2';const inp=document.createElement('input');inp.type='number';inp.className='input-field flex-1';inp.placeholder='Porsi per orang...';inp.style.marginBottom='0';const btn=document.createElement('button');btn.className='btn btn-yellow btn-sm';btn.textContent='Kirim';btn.style.width='auto';btn.onclick=()=>{if(parseInt(inp.value)===3){pz.done=true;synth.success();toast('Sempurna! 24 ÷ 8 = 3 🍢','success');trackStudent();renderComicPage();}else{synth.error();toast('Coba lagi! Rumus: 24 ÷ 8 = ?','error');inp.style.borderColor='#fca5a5';setTimeout(()=>inp.style.borderColor='',800);}};row.appendChild(inp);row.appendChild(btn);area.appendChild(row);const hint=document.createElement('div');hint.style.cssText='font-size:11px;color:var(--text-muted);margin-top:8px;font-weight:600;';hint.textContent='💡 Rumus: Jumlah Sate (24) ÷ Anggota (8) = ?';area.appendChild(hint);}
+    else if(pz.type==='grad'){const btn=document.createElement('button');btn.className='btn btn-purple';btn.innerHTML='🏆 Klaim Sertifikat Kebudayaan';btn.onclick=()=>{pz.done=true;synth.success();synth.gong();trackStudent(true);document.getElementById('victory-modal').classList.add('show');};area.appendChild(btn);}
 }
 
-function renderVocab(vocab) {
-    const area = document.getElementById('vocab-area');
-    area.innerHTML = '';
-    vocab.forEach(v => {
-        const item = document.createElement('div');
-        item.className = 'vocab-item';
-        item.innerHTML = `<div class="vocab-term">🔸 ${v.t}</div><div class="vocab-def">${v.d}</div>`;
-        area.appendChild(item);
-    });
+function renderVocab(vocab){const area=document.getElementById('vocab-area');area.innerHTML='';vocab.forEach(v=>{const item=document.createElement('div');item.className='vocab-item';item.innerHTML=`<div class="vocab-term">🔸 ${v.t}</div><div class="vocab-def">${v.d}</div>`;area.appendChild(item);});}
+
+function updateNavLocks(p){
+    const btnNext=document.getElementById('btn-next');const lock=document.getElementById('lock-notice');const btnPrev=document.getElementById('btn-prev');
+    btnNext.disabled=!p.puzzle.done;btnNext.style.opacity=p.puzzle.done?'':'0.4';btnNext.style.cursor=p.puzzle.done?'':'not-allowed';
+    lock.classList.toggle('show',!p.puzzle.done);
+    btnPrev.disabled=currentPage===0;btnPrev.style.opacity=currentPage===0?'0.4':'';
 }
 
-function updateNavLocks(p) {
-    const btnNext = document.getElementById('btn-next');
-    const lockNotice = document.getElementById('lock-notice');
-    const btnPrev = document.getElementById('btn-prev');
+function buildPageDots(){const d=document.getElementById('page-dots');d.innerHTML='';for(let i=0;i<10;i++){const dot=document.createElement('div');dot.className=`page-dot ${i===0?'active':''}`;dot.onclick=()=>jumpToPage(i);d.appendChild(dot);}}
 
-    if (!p.puzzle.done) {
-        btnNext.disabled = true;
-        btnNext.style.opacity = '0.4';
-        btnNext.style.cursor = 'not-allowed';
-        lockNotice.classList.add('show');
-    } else {
-        btnNext.disabled = false;
-        btnNext.style.opacity = '';
-        btnNext.style.cursor = '';
-        lockNotice.classList.remove('show');
-    }
-    btnPrev.disabled = currentPage === 0;
-    btnPrev.style.opacity = currentPage===0 ? '0.4' : '';
-}
-
-function buildPageDots() {
-    const dotsEl = document.getElementById('page-dots');
-    dotsEl.innerHTML = '';
-    for (let i=0;i<10;i++) {
-        const d = document.createElement('div');
-        d.className = `page-dot ${i===0?'active':''}`;
-        d.onclick = () => jumpToPage(i);
-        d.style.cursor = 'pointer';
-        dotsEl.appendChild(d);
-    }
-}
-
-function nextPage() {
-    if (!COMIC_PAGES[currentPage].puzzle.done) { synth.error(); return; }
-    if (currentPage < 9) { currentPage++; synth.flip(); trackStudent(); renderComicPage(); }
-}
-function prevPage() {
-    if (currentPage > 0) { currentPage--; synth.flip(); renderComicPage(); }
-}
-function jumpToPage(i) {
-    currentPage = i; synth.flip(); renderComicPage();
-}
-window.nextPage = nextPage;
-window.prevPage = prevPage;
-window.jumpToPage = jumpToPage;
-
-document.addEventListener('keydown', e => {
-    if (document.getElementById('screen-landing').style.display==='none' || document.getElementById('screen-landing').style.display==='') {
-        if (e.key==='ArrowRight') nextPage();
-        if (e.key==='ArrowLeft') prevPage();
-    }
-});
+function nextPage(){if(!COMIC_PAGES[currentPage].puzzle.done){synth.error();return;}if(currentPage<9){currentPage++;synth.flip();trackStudent();renderComicPage();}}
+function prevPage(){if(currentPage>0){currentPage--;synth.flip();renderComicPage();}}
+function jumpToPage(i){currentPage=i;synth.flip();renderComicPage();}
+window.nextPage=nextPage;window.prevPage=prevPage;window.jumpToPage=jumpToPage;
+document.addEventListener('keydown',e=>{if(document.getElementById('screen-landing').style.display==='none'){if(e.key==='ArrowRight')nextPage();if(e.key==='ArrowLeft')prevPage();}});
 
 // ─── AI CHAT ───
-async function callGemini(system, userMsg) {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=`;
-    const payload = {
-        contents: [{parts:[{text:userMsg}]}],
-        systemInstruction:{parts:[{text:system}]}
-    };
-    const res = await fetch(url, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-    const data = await res.json();
-    return data.candidates?.[0]?.content?.parts?.[0]?.text || 'Aduh Cucuku, Kakek kurang jelas. Coba tanya lagi ya!';
+async function callAI(system,userMsg){
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:200,system,messages:[{role:'user',content:userMsg}]})});
+    const data=await res.json();
+    return data.content?.[0]?.text||'Aduh Cucuku, Kakek kurang jelas. Coba tanya lagi ya!';
 }
 
-document.getElementById('btn-send-chat').onclick = sendChat;
-document.getElementById('chat-input').addEventListener('keydown', e => { if(e.key==='Enter') sendChat(); });
-
-async function sendChat() {
-    const inp = document.getElementById('chat-input');
-    const hist = document.getElementById('chat-history');
-    const q = inp.value.trim();
-    if (!q) return;
-
-    const um = document.createElement('div');
-    um.className = 'chat-msg user';
-    um.innerHTML = `👤 <strong>Kamu:</strong> ${q}`;
-    hist.appendChild(um);
-    inp.value = '';
-    hist.scrollTop = hist.scrollHeight;
-
-    const loader = document.getElementById('chat-loading');
-    loader.classList.remove('hidden');
-
-    try {
-        const system = `Kamu adalah Kakek Wayan, sesepuh adat bijaksana dari Karangasem, Bali. Panggil lawan bicara dengan 'Cucuku' atau 'Anakku'. Berbicara hangat dalam bahasa Indonesia, sesekali sisipkan istilah Bali seperti 'Nggih', 'Matur Suksma'. Fokus pada adab Megibung, kebersamaan, dan pelestarian budaya. Jawab singkat 2-3 kalimat.`;
-        const reply = await callGemini(system, `Siswa bernama ${currentUser.name} bertanya: ${q}`);
-        const am = document.createElement('div');
-        am.className = 'chat-msg ai';
-        am.innerHTML = `👴🏽 <strong>Kakek Wayan:</strong> ${reply}`;
-        hist.appendChild(am);
-        synth.beep(440,'sine',0.2,0.08);
-    } catch(err) {
-        const em = document.createElement('div');
-        em.className = 'chat-msg ai';
-        em.textContent = '⚠️ Kakek sedang istirahat. Coba tanya lagi nanti ya!';
-        hist.appendChild(em);
-    } finally {
-        loader.classList.add('hidden');
-        hist.scrollTop = hist.scrollHeight;
-    }
+document.getElementById('btn-send-chat').onclick=sendChat;
+document.getElementById('chat-input').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
+async function sendChat(){
+    const inp=document.getElementById('chat-input');const hist=document.getElementById('chat-history');const q=inp.value.trim();if(!q)return;
+    const um=document.createElement('div');um.className='chat-msg user';um.innerHTML=`👤 <strong>Kamu:</strong> ${q}`;hist.appendChild(um);inp.value='';hist.scrollTop=hist.scrollHeight;
+    const loader=document.getElementById('chat-loading');loader.classList.remove('hidden');
+    try{
+        const reply=await callAI(`Kamu adalah Kakek Wayan, sesepuh adat bijaksana dari Karangasem, Bali. Panggil lawan bicara dengan 'Cucuku'. Berbicara hangat dalam bahasa Indonesia, sesekali sisipkan kata Bali seperti 'Nggih'. Fokus pada Megibung dan budaya Karangasem. Jawab singkat 2-3 kalimat.`,`Siswa ${currentUser.name} bertanya: ${q}`);
+        const am=document.createElement('div');am.className='chat-msg ai';am.innerHTML=`👴🏽 <strong>Kakek Wayan:</strong> ${reply}`;hist.appendChild(am);synth.beep(440,'sine',.2,.08);
+    }catch(err){const em=document.createElement('div');em.className='chat-msg ai';em.textContent='⚠️ Kakek sedang istirahat. Coba tanya lagi nanti!';hist.appendChild(em);}
+    finally{loader.classList.add('hidden');hist.scrollTop=hist.scrollHeight;}
 }
 
-// ─── STUDENT TRACKING ───
-function trackStudent(graduated=false) {
-    if (currentUser.role !== 'student') return;
-    const solved = COMIC_PAGES.filter(p=>p.puzzle.done).length;
-    const record = { name:currentUser.name, page:currentPage+1, solved, total:10, graduated, time: new Date().toLocaleTimeString() };
-    try {
-        const all = JSON.parse(localStorage.getItem('studentRecords')||'{}');
-        all[currentUser.name] = record;
-        localStorage.setItem('studentRecords', JSON.stringify(all));
-    } catch(e){}
+// ─── TRACKING ───
+function trackStudent(graduated=false){
+    if(currentUser.role!=='student')return;
+    const solved=COMIC_PAGES.filter(p=>p.puzzle.done).length;
+    const record={name:currentUser.name,page:currentPage+1,solved,total:10,graduated,time:new Date().toLocaleTimeString()};
+    try{const all=JSON.parse(localStorage.getItem('studentRecords')||'{}');all[currentUser.name]=record;localStorage.setItem('studentRecords',JSON.stringify(all));}catch(e){}
 }
 
 // ─── ADMIN PANEL ───
-function openAdminPanel() {
-    if (currentUser.role!=='admin') return;
+function openAdminPanel(){
+    if(currentUser.role!=='admin')return;
     document.getElementById('admin-panel-overlay').classList.add('show');
+    adminSelectedPage=currentPage+1;
+    renderPageGrid();
+    loadAdminForm(adminSelectedPage);
     loadStudentRecords();
-    // Populate fields for current page
-    updateAdminFields();
 }
-function closeAdminPanel() {
-    document.getElementById('admin-panel-overlay').classList.remove('show');
-}
-window.openAdminPanel = openAdminPanel;
-window.closeAdminPanel = closeAdminPanel;
+function closeAdminPanel(){document.getElementById('admin-panel-overlay').classList.remove('show');}
+window.openAdminPanel=openAdminPanel;window.closeAdminPanel=closeAdminPanel;
 
-function updateAdminFields() {
-    const pg = parseInt(document.getElementById('admin-select-page').value);
-    const ci = customIllus[pg];
-    document.getElementById('admin-illus-desc').value = ci?.desc || COMIC_PAGES[pg-1].defaultDesc;
-    document.getElementById('admin-illus-emoji').value = ci?.emoji || COMIC_PAGES[pg-1].defaultEmoji;
-    uploadedImgB64 = ci?.img || null;
-    const pv = document.getElementById('admin-illus-preview');
-    if (ci?.img) {
-        pv.innerHTML = `<img src="${ci.img}" style="max-height:120px;width:100%;object-fit:contain;padding:8px;">`;
-        pv.classList.remove('hidden');
+// ─── PAGE GRID (ADMIN) ───
+function renderPageGrid(){
+    const grid=document.getElementById('admin-page-grid');
+    grid.innerHTML='';
+    COMIC_PAGES.forEach(p=>{
+        const ci=customIllus[p.page];
+        const hasImg=!!(ci&&ci.img);
+        const card=document.createElement('div');
+        card.className=`pg-card ${adminSelectedPage===p.page?'selected':''}`;
+        card.title=`Halaman ${p.page}: ${p.title}`;
+        card.onclick=()=>{adminSelectedPage=p.page;renderPageGrid();loadAdminForm(p.page);};
+
+        const thumb=document.createElement('div');
+        thumb.className='pg-card-thumb';
+        if(hasImg){
+            const img=document.createElement('img');img.src=ci.img;img.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;';
+            thumb.appendChild(img);
+        }
+        const emSpan=document.createElement('span');emSpan.className='pg-emoji';
+        emSpan.textContent=(ci&&ci.emoji)?ci.emoji.slice(0,2):p.defaultEmoji.slice(0,2);
+        emSpan.style.cssText=`position:relative;z-index:1;font-size:22px;${hasImg?'text-shadow:0 1px 4px rgba(0,0,0,.5);':''}`;
+        thumb.appendChild(emSpan);
+
+        const badge=document.createElement('div');badge.className=`pg-card-badge ${hasImg?'has-img':''}`;badge.textContent='✅';
+        thumb.appendChild(badge);
+
+        const foot=document.createElement('div');foot.className='pg-card-foot';
+        foot.innerHTML=`<div class="pg-card-num">Hal ${p.page}</div>`;
+
+        card.appendChild(thumb);card.appendChild(foot);
+        grid.appendChild(card);
+    });
+}
+
+function loadAdminForm(pageNum){
+    adminSelectedPage=pageNum;pendingImgB64=null;
+    const p=COMIC_PAGES[pageNum-1];
+    const ci=customIllus[pageNum];
+    document.getElementById('admin-form-title').textContent=`📄 Halaman ${pageNum} — ${p.title}`;
+    document.getElementById('admin-illus-desc').value=(ci&&ci.desc)?ci.desc:p.defaultDesc;
+    document.getElementById('admin-illus-emoji').value=(ci&&ci.emoji)?ci.emoji:p.defaultEmoji;
+    document.getElementById('admin-illus-file').value='';
+
+    // Preview
+    const pv=document.getElementById('admin-img-preview');
+    pv.innerHTML='';
+    if(ci&&ci.img){
+        const img=document.createElement('img');img.src=ci.img;pv.appendChild(img);
+        const rmBtn=document.createElement('button');rmBtn.className='remove-img-btn';rmBtn.title='Hapus Gambar';rmBtn.textContent='✕';
+        rmBtn.onclick=()=>{if(customIllus[pageNum])delete customIllus[pageNum].img;saveCustomIllus();renderPageGrid();loadAdminForm(pageNum);if(currentPage===pageNum-1)renderComicPage();toast('Gambar dihapus.','info');};
+        pv.appendChild(rmBtn);
     } else {
-        pv.innerHTML = '';
-        pv.classList.add('hidden');
+        pv.innerHTML=`<div class="img-preview-placeholder">🖼️<br><span style="font-size:10px;margin-top:4px;display:block;">${(ci&&ci.emoji)?ci.emoji:p.defaultEmoji}<br>Belum ada gambar kustom</span></div>`;
     }
+    document.getElementById('admin-prog-wrap').classList.add('hidden');
+    document.getElementById('admin-prog-fill').style.width='0';
 }
 
-document.getElementById('admin-select-page').onchange = updateAdminFields;
+// Drop zone & file input
+const dropZone=document.getElementById('admin-drop-zone');
+const fileInput=document.getElementById('admin-illus-file');
 
-// File upload
-document.getElementById('admin-illus-file').onchange = (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    if (file.size > 2*1024*1024) { toast('Gambar terlalu besar (maks 2MB)','error'); return; }
-    
-    const prog = document.getElementById('admin-illus-progress');
-    const fill = document.getElementById('admin-illus-progress-fill');
-    prog.classList.remove('hidden');
-    fill.style.width='20%';
+dropZone.addEventListener('dragover',e=>{e.preventDefault();dropZone.classList.add('drag-over');});
+dropZone.addEventListener('dragleave',()=>dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('drop',e=>{e.preventDefault();dropZone.classList.remove('drag-over');const f=e.dataTransfer.files[0];if(f)processImageFile(f);});
+fileInput.addEventListener('change',e=>{const f=e.target.files[0];if(f)processImageFile(f);});
 
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-        fill.style.width='60%';
-        const img = new Image();
-        img.onload = () => {
-            const max = 800;
-            let w=img.width, h=img.height;
-            if (w>max) { h=Math.round(h*max/w); w=max; }
-            if (h>max) { w=Math.round(w*max/h); h=max; }
-            const c = document.createElement('canvas');
-            c.width=w; c.height=h;
-            const ctx = c.getContext('2d');
-            ctx.fillStyle='#faf6ff';
-            ctx.fillRect(0,0,w,h);
-            ctx.drawImage(img,0,0,w,h);
-            uploadedImgB64 = c.toDataURL('image/jpeg',0.7);
+function processImageFile(file){
+    if(file.size>2*1024*1024){toast('Gambar terlalu besar (maks 2MB)','error');return;}
+    const prog=document.getElementById('admin-prog-wrap');const fill=document.getElementById('admin-prog-fill');
+    prog.classList.remove('hidden');fill.style.width='20%';
+    const reader=new FileReader();
+    reader.onload=ev=>{
+        fill.style.width='55%';
+        const img=new Image();
+        img.onload=()=>{
+            const max=900;let w=img.width,h=img.height;
+            if(w>max){h=Math.round(h*max/w);w=max;}
+            if(h>max){w=Math.round(w*max/h);h=max;}
+            const c=document.createElement('canvas');c.width=w;c.height=h;
+            const ctx=c.getContext('2d');ctx.fillStyle='#faf6ff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);
+            pendingImgB64=c.toDataURL('image/jpeg',.78);
             fill.style.width='100%';
-            const pv = document.getElementById('admin-illus-preview');
-            pv.innerHTML = `<img src="${uploadedImgB64}" style="max-height:120px;width:100%;object-fit:contain;padding:8px;">`;
-            pv.classList.remove('hidden');
-            toast('Gambar siap disimpan! 🖼️','success');
+            // Show preview
+            const pv=document.getElementById('admin-img-preview');pv.innerHTML='';
+            const pi=document.createElement('img');pi.src=pendingImgB64;pv.appendChild(pi);
+            const rmBtn=document.createElement('button');rmBtn.className='remove-img-btn';rmBtn.title='Batal pilih gambar';rmBtn.textContent='✕';
+            rmBtn.onclick=()=>{pendingImgB64=null;fileInput.value='';loadAdminForm(adminSelectedPage);};
+            pv.appendChild(rmBtn);
+            toast('Gambar siap disimpan! 🖼️ Klik Simpan.','success');
         };
-        img.src = ev.target.result;
+        img.src=ev.target.result;
     };
     reader.readAsDataURL(file);
+}
+
+document.getElementById('btn-admin-save-illus').onclick=()=>{
+    const pg=adminSelectedPage;
+    const desc=document.getElementById('admin-illus-desc').value.trim();
+    const emoji=document.getElementById('admin-illus-emoji').value.trim();
+    if(!customIllus[pg])customIllus[pg]={};
+    customIllus[pg].desc=desc||COMIC_PAGES[pg-1].defaultDesc;
+    customIllus[pg].emoji=emoji||COMIC_PAGES[pg-1].defaultEmoji;
+    if(pendingImgB64)customIllus[pg].img=pendingImgB64;
+    saveCustomIllus();
+    renderPageGrid();
+    if(currentPage===pg-1)renderComicPage();
+    toast(`Ilustrasi Halaman ${pg} berhasil disimpan! ✅`,'success');synth.success();
+    pendingImgB64=null;loadAdminForm(pg);
 };
 
-document.getElementById('btn-admin-save-illus').onclick = () => {
-    const pg = parseInt(document.getElementById('admin-select-page').value);
-    const desc = document.getElementById('admin-illus-desc').value.trim();
-    const emoji = document.getElementById('admin-illus-emoji').value.trim();
-    customIllus[pg] = { desc: desc || COMIC_PAGES[pg-1].defaultDesc, emoji: emoji || COMIC_PAGES[pg-1].defaultEmoji, img: uploadedImgB64 };
-    saveCustomIllus();
-    toast(`Ilustrasi Halaman ${pg} disimpan! ✅`,'success');
-    synth.success();
-    if (currentPage === pg-1) renderComicPage();
-};
-
-document.getElementById('btn-admin-reset-illus').onclick = () => {
-    const pg = parseInt(document.getElementById('admin-select-page').value);
-    delete customIllus[pg];
-    uploadedImgB64 = null;
-    saveCustomIllus();
-    updateAdminFields();
+document.getElementById('btn-admin-reset-illus').onclick=()=>{
+    const pg=adminSelectedPage;
+    delete customIllus[pg];saveCustomIllus();pendingImgB64=null;
+    renderPageGrid();loadAdminForm(pg);
+    if(currentPage===pg-1)renderComicPage();
     toast(`Halaman ${pg} dikembalikan ke default.`,'info');
-    if (currentPage === pg-1) renderComicPage();
 };
 
-document.getElementById('btn-admin-reset-all').onclick = () => {
-    if (!confirm('Reset semua ilustrasi ke default?')) return;
-    customIllus = {};
-    uploadedImgB64 = null;
-    localStorage.removeItem('komikIlustrasi');
-    updateAdminFields();
-    renderComicPage();
+document.getElementById('btn-admin-reset-all').onclick=()=>{
+    if(!confirm('Reset semua ilustrasi ke default?'))return;
+    customIllus={};localStorage.removeItem('komikIlustrasi');pendingImgB64=null;
+    renderPageGrid();loadAdminForm(adminSelectedPage);renderComicPage();
     toast('Semua ilustrasi dikembalikan ke default.','info');
 };
 
-// Student records
-function loadStudentRecords() {
-    try {
-        const all = JSON.parse(localStorage.getItem('studentRecords')||'{}');
-        studentsCache = Object.values(all);
-        const tbody = document.getElementById('results-tbody');
-        tbody.innerHTML = '';
-        if (studentsCache.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--text-muted);">Belum ada aktivitas siswa...</td></tr>';
-            return;
-        }
-        studentsCache.forEach(s => {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-                <td style="font-weight:700;color:var(--purple-deep);">${s.name}</td>
-                <td>Hal. ${s.page}</td>
-                <td style="font-weight:700;color:var(--green-dark);">${s.solved}/${s.total}</td>
-                <td><span class="badge-status ${s.graduated?'badge-pass':'badge-pend'}">${s.graduated?'🏆 Lulus':'⏳ Belajar'}</span></td>
-            `;
-            tbody.appendChild(tr);
-        });
-    } catch(e) {}
+// ─── STUDENT RECORDS ───
+function loadStudentRecords(){
+    try{
+        const all=JSON.parse(localStorage.getItem('studentRecords')||'{}');studentsCache=Object.values(all);
+        const tbody=document.getElementById('results-tbody');tbody.innerHTML='';
+        if(!studentsCache.length){tbody.innerHTML='<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--text-muted);">Belum ada aktivitas siswa...</td></tr>';return;}
+        studentsCache.forEach(s=>{const tr=document.createElement('tr');tr.innerHTML=`<td style="font-weight:700;color:var(--purple-deep);">${s.name}</td><td>Hal. ${s.page}</td><td style="font-weight:700;color:var(--green-dark);">${s.solved}/${s.total}</td><td><span class="badge-status ${s.graduated?'badge-pass':'badge-pend'}">${s.graduated?'🏆 Lulus':'⏳ Belajar'}</span></td>`;tbody.appendChild(tr);});
+    }catch(e){}
 }
 
-// AI Analyze students
-document.getElementById('btn-ai-analyze').onclick = async () => {
-    loadStudentRecords();
-    if (studentsCache.length===0) { toast('Tidak ada data siswa untuk dianalisis!','error'); return; }
-    const loader = document.getElementById('ai-eval-loading');
-    const result = document.getElementById('ai-eval-result');
-    loader.classList.remove('hidden');
-    result.classList.add('hidden');
-
-    const dataStr = studentsCache.map(s=>`- ${s.name}: Halaman ${s.page}/10, Tantangan ${s.solved}/10, Lulus: ${s.graduated?'Ya':'Belum'}`).join('\n');
-    const system = `Kamu adalah Asisten Kurikulum Merdeka & Analis PjBL. Analisis data kemajuan siswa mempelajari tradisi Megibung Karangasem. Buat laporan singkat: 1) Analisis kognitif siswa, 2) Perkembangan karakter sosial (Gotong Royong), 3) Rekomendasi untuk guru.`;
-    try {
-        const reply = await callGemini(system, `Data siswa:\n${dataStr}`);
-        result.textContent = reply;
-        result.classList.remove('hidden');
-        synth.success();
-    } catch(e) {
-        result.textContent = 'Gagal menganalisis. Coba lagi nanti.';
-        result.classList.remove('hidden');
-    } finally {
-        loader.classList.add('hidden');
-    }
+document.getElementById('btn-ai-analyze').onclick=async()=>{
+    loadStudentRecords();if(!studentsCache.length){toast('Tidak ada data siswa!','error');return;}
+    const loader=document.getElementById('ai-eval-loading');const result=document.getElementById('ai-eval-result');
+    loader.classList.remove('hidden');result.classList.add('hidden');
+    const dataStr=studentsCache.map(s=>`- ${s.name}: Halaman ${s.page}/10, Tantangan ${s.solved}/10, Lulus: ${s.graduated?'Ya':'Belum'}`).join('\n');
+    try{
+        const reply=await callAI('Kamu adalah Asisten Kurikulum Merdeka & Analis PjBL. Analisis data kemajuan siswa mempelajari tradisi Megibung Karangasem. Buat laporan singkat: 1) Analisis kognitif, 2) Perkembangan karakter sosial Gotong Royong, 3) Rekomendasi guru. Gunakan bahasa Indonesia yang ringkas.',`Data siswa:\n${dataStr}`);
+        result.textContent=reply;result.classList.remove('hidden');synth.success();
+    }catch(e){result.textContent='Gagal menganalisis. Coba lagi nanti.';result.classList.remove('hidden');}
+    finally{loader.classList.add('hidden');}
 };
 
-// Victory modal
-function closeVictory() {
-    document.getElementById('victory-modal').classList.remove('show');
-}
-window.closeVictory = closeVictory;
+function closeVictory(){document.getElementById('victory-modal').classList.remove('show');}
+window.closeVictory=closeVictory;
 </script>
 </body>
 </html>
