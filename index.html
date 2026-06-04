@@ -35,9 +35,9 @@
             --radius: 20px;
             --radius-sm: 12px;
         }
- 
+
         * { box-sizing: border-box; margin: 0; padding: 0; }
- 
+
         body {
             font-family: 'Nunito', sans-serif;
             background-color: var(--bg);
@@ -48,7 +48,7 @@
             min-height: 100vh;
             color: var(--text);
         }
- 
+
         /* ─── CLAY CARD STYLE ─── */
         .clay {
             background: white;
@@ -61,7 +61,7 @@
         .clay-green { background: linear-gradient(135deg, #bbf7d0 0%, #6ee7b7 100%); }
         .clay-blue { background: linear-gradient(135deg, #bfdbfe 0%, #93c5fd 100%); }
         .clay-orange { background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%); }
- 
+
         /* ─── TOAST ─── */
         #toast-container { position: fixed; top: 16px; right: 16px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
         .toast { padding: 12px 18px; border-radius: 14px; font-size: 13px; font-weight: 700; box-shadow: var(--shadow); transform: translateX(120px); opacity: 0; transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1); pointer-events: auto; display: flex; align-items: center; gap: 8px; }
@@ -69,11 +69,11 @@
         .toast-success { background: #d1fae5; color: #065f46; border: 2px solid #6ee7b7; }
         .toast-error { background: #fee2e2; color: #991b1b; border: 2px solid #fca5a5; }
         .toast-info { background: var(--purple-light); color: var(--purple-deep); border: 2px solid var(--purple); }
- 
+
         /* ─── SCREENS ─── */
         .screen { display: none; }
         .screen.active { display: block; }
- 
+
         /* ─── LANDING PAGE ─── */
         #screen-landing {
             min-height: 100vh;
@@ -93,12 +93,12 @@
         .landing-title { font-family: 'Baloo 2', cursive; font-size: 26px; font-weight: 800; color: var(--purple-deep); text-align: center; line-height: 1.2; }
         .landing-sub { text-align: center; font-size: 13px; color: var(--text-soft); margin-top: 6px; font-weight: 600; }
         .emoji-hero { font-size: 60px; text-align: center; display: block; margin-bottom: 16px; animation: float 3s ease-in-out infinite; }
- 
+
         @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
         @keyframes pop-in { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
         @keyframes slide-up { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
         @keyframes shimmer { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
- 
+
         .btn-primary {
             width: 100%;
             padding: 14px;
@@ -122,7 +122,7 @@
         .btn-green { background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%); color: white; }
         .btn-ghost { background: var(--purple-light); color: var(--purple-deep); }
         .btn-sm { padding: 8px 16px; font-size: 13px; border-radius: 10px; }
- 
+
         .input-field {
             width: 100%;
             padding: 12px 16px;
@@ -137,14 +137,14 @@
             transition: border-color 0.2s;
         }
         .input-field:focus { border-color: var(--purple); }
- 
+
         .divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; }
         .divider-line { flex: 1; height: 1.5px; background: var(--purple-light); }
         .divider-text { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
- 
+
         .admin-drawer { display: none; margin-top: 16px; padding: 20px; background: var(--purple-light); border-radius: 14px; border: 2px solid var(--purple); }
         .admin-drawer.open { display: block; animation: slide-up 0.3s ease; }
- 
+
         /* ─── MAIN APP HEADER ─── */
         #main-header {
             position: sticky;
@@ -162,34 +162,34 @@
         .header-sub { font-size: 10px; color: var(--text-soft); font-weight: 600; }
         .user-chip { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 20px; background: var(--purple-light); font-size: 12px; font-weight: 700; color: var(--purple-deep); border: 2px solid var(--purple); }
         .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
- 
+
         /* ─── MAIN LAYOUT ─── */
         #main-app { display: none; }
         #main-app.visible { display: block; }
         .app-body { max-width: 1200px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 1fr 340px; gap: 20px; }
         @media (max-width: 900px) { .app-body { grid-template-columns: 1fr; } }
- 
+
         /* ─── CHARACTER BAR ─── */
         .char-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 18px; margin-bottom: 16px; }
         .char-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 20px; font-size: 12px; font-weight: 700; transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1); border: 2px solid transparent; }
         .char-chip.active { transform: scale(1.08); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
         .char-chip.inactive { background: #f3eeff; color: var(--text-muted); opacity: 0.6; }
- 
+
         /* ─── COMIC FRAME ─── */
         .comic-frame { padding: 28px; position: relative; min-height: 600px; display: flex; flex-direction: column; }
         .comic-frame-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
         .page-badge { font-family: 'Baloo 2', cursive; font-size: 13px; font-weight: 700; color: var(--purple-dark); background: var(--purple-light); padding: 5px 14px; border-radius: 20px; }
- 
+
         .narration-box { background: linear-gradient(135deg, #fff9e6 0%, #fffbf0 100%); border: 2.5px solid var(--yellow-dark); border-radius: 14px; padding: 14px 18px; margin-bottom: 18px; position: relative; }
         .narration-label { position: absolute; top: -10px; left: 14px; background: var(--yellow-dark); color: white; font-size: 10px; font-weight: 800; padding: 2px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
         .narration-text { font-size: 14px; font-weight: 600; color: #7c5500; line-height: 1.6; margin-top: 4px; }
- 
+
         /* ─── ILLUSTRATION ─── */
         .illustration-box { border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, var(--purple-light) 0%, var(--pink) 50%, var(--yellow) 100%); height: 260px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; position: relative; border: 3px solid rgba(182,157,248,0.4); }
         .illustration-emoji { font-size: 72px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.12)); animation: float 3s ease-in-out infinite; }
         .illustration-desc { position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 14px; background: linear-gradient(to top, rgba(45,27,105,0.7), transparent); color: white; font-size: 11px; font-weight: 600; text-align: center; }
         .illustration-img { width: 100%; height: 100%; object-fit: cover; }
- 
+
         /* ─── SPEECH BUBBLES ─── */
         .dialogues-wrap { display: flex; flex-direction: column; gap: 12px; flex: 1; }
         .dialogue-row { display: flex; align-items: flex-start; gap: 10px; animation: slide-up 0.4s ease; }
@@ -202,7 +202,7 @@
         .bubble-left .bubble-name { color: var(--purple-dark); }
         .bubble-right .bubble-name { color: var(--purple-deep); }
         .bubble-text { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.5; }
- 
+
         /* ─── NAVIGATION ─── */
         .comic-nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; margin-top: 16px; flex-wrap: wrap; gap: 10px; }
         .nav-center { display: flex; align-items: center; gap: 10px; }
@@ -210,15 +210,15 @@
         .page-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--purple-light); transition: all 0.3s; }
         .page-dot.active { width: 20px; border-radius: 4px; background: var(--purple); }
         .page-counter-text { font-family: 'Baloo 2', cursive; font-size: 14px; font-weight: 700; color: var(--purple-dark); }
- 
+
         .lock-notice { display: none; align-items: center; gap: 10px; padding: 12px 16px; background: #fff0f0; border: 2px solid #fca5a5; border-radius: 12px; margin-top: 12px; font-size: 13px; font-weight: 600; color: #991b1b; }
         .lock-notice.show { display: flex; }
- 
+
         /* ─── RIGHT SIDEBAR ─── */
         .sidebar { display: flex; flex-direction: column; gap: 16px; }
         .sidebar-card { padding: 20px; }
         .sidebar-title { font-family: 'Baloo 2', cursive; font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
- 
+
         /* ─── PUZZLE AREA ─── */
         .puzzle-title { font-size: 13px; font-weight: 800; color: var(--purple-deep); margin-bottom: 4px; }
         .puzzle-desc { font-size: 12px; color: var(--text-soft); line-height: 1.5; margin-bottom: 12px; }
@@ -228,21 +228,21 @@
         .choice-btn.correct { background: #d1fae5; border-color: var(--green-dark); color: #065f46; }
         .choice-btn.wrong { background: #fee2e2; border-color: #fca5a5; animation: shake 0.3s; }
         .completed-badge { display: flex; align-items: center; gap: 8px; padding: 12px; background: #d1fae5; border: 2px solid var(--green-dark); border-radius: 12px; font-size: 12px; font-weight: 700; color: #065f46; }
- 
+
         @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
- 
+
         /* ─── AI CHAT ─── */
         .chat-history { height: 140px; overflow-y: auto; background: var(--surface2); border: 2px solid var(--purple-light); border-radius: 12px; padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
         .chat-msg { font-size: 12px; font-weight: 600; line-height: 1.5; padding: 8px 10px; border-radius: 10px; }
         .chat-msg.user { background: var(--purple-light); color: var(--purple-deep); align-self: flex-end; }
         .chat-msg.ai { background: #fff9e6; color: #7c5500; border: 1.5px solid var(--yellow); align-self: flex-start; }
         .chat-input-row { display: flex; gap: 8px; }
- 
+
         /* ─── VOCAB CARD ─── */
         .vocab-item { padding: 10px 12px; background: var(--surface2); border-radius: 10px; border: 1.5px solid var(--purple-light); margin-bottom: 8px; }
         .vocab-term { font-size: 11px; font-weight: 800; color: var(--purple-dark); text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 2px; }
         .vocab-def { font-size: 11px; color: var(--text-soft); line-height: 1.4; }
- 
+
         /* ─── ADMIN PANEL ─── */
         #admin-panel-overlay { display: none; position: fixed; inset: 0; background: rgba(240,234,255,0.97); z-index: 200; overflow-y: auto; padding: 20px; }
         #admin-panel-overlay.show { display: block; }
@@ -255,7 +255,7 @@
         .preview-box { margin-top: 10px; border-radius: 12px; overflow: hidden; border: 2px solid var(--purple-light); }
         .select-field { width: 100%; padding: 10px 14px; border: 2.5px solid var(--purple-light); border-radius: 12px; font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 600; color: var(--text); background: white; outline: none; }
         .select-field:focus { border-color: var(--purple); }
- 
+
         /* ─── STUDENT RESULTS TABLE ─── */
         .results-table { width: 100%; border-collapse: collapse; font-size: 12px; }
         .results-table th { padding: 10px 12px; background: var(--purple-light); color: var(--purple-deep); font-weight: 800; text-align: left; }
@@ -263,13 +263,13 @@
         .results-table th:last-child { border-radius: 0 10px 10px 0; }
         .results-table td { padding: 10px 12px; border-bottom: 1.5px solid var(--purple-light); color: var(--text-soft); font-weight: 600; }
         .results-table tr:hover td { background: var(--surface2); }
- 
+
         /* ─── VICTORY MODAL ─── */
         #victory-modal { display: none; position: fixed; inset: 0; z-index: 300; background: rgba(45,27,105,0.5); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 20px; }
         #victory-modal.show { display: flex; }
         .victory-card { max-width: 400px; width: 100%; padding: 40px 36px; text-align: center; animation: pop-in 0.5s cubic-bezier(0.34,1.56,0.64,1); }
         .victory-icon { font-size: 72px; display: block; margin-bottom: 16px; animation: float 2s ease-in-out infinite; }
- 
+
         /* ─── UTIL ─── */
         label { display: block; font-size: 12px; font-weight: 700; color: var(--text-soft); margin-bottom: 5px; }
         .mt-1 { margin-top: 6px; }
@@ -284,7 +284,7 @@
         .badge-status { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
         .badge-pass { background: #d1fae5; color: #065f46; }
         .badge-pend { background: #fef3c7; color: #92400e; }
- 
+
         /* ─── SCROLLBAR ─── */
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: var(--purple-light); border-radius: 3px; }
@@ -292,10 +292,10 @@
     </style>
 </head>
 <body>
- 
+
 <!-- TOAST -->
 <div id="toast-container"></div>
- 
+
 <!-- ═══════════════════ LANDING PAGE ═══════════════════ -->
 <div id="screen-landing">
     <div class="landing-card clay">
@@ -305,7 +305,7 @@
         <span class="emoji-hero">🌸</span>
         <h1 class="landing-title">Serunya Belajar Megibung<br>Bersama Made & Teman-Teman</h1>
         <p class="landing-sub">E-Komik Edukatif Interaktif · Karangasem, Bali</p>
- 
+
         <div style="margin-top: 28px;">
             <label>Nama Siswa / Pengguna</label>
             <input type="text" id="student-name-input" class="input-field" placeholder="Ketik nama lengkap Anda..." style="margin-bottom:12px;">
@@ -313,19 +313,19 @@
                 🚀 Mulai Belajar Megibung
             </button>
         </div>
- 
+
         <div class="divider">
             <div class="divider-line"></div>
             <span class="divider-text">Atau</span>
             <div class="divider-line"></div>
         </div>
- 
+
         <div style="text-align:center;">
             <button id="btn-trigger-admin" style="background:none;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--purple-dark);text-decoration:underline;">
                 🔑 Masuk Sebagai Guru / Admin
             </button>
         </div>
- 
+
         <div id="admin-drawer" class="admin-drawer">
             <label>Sandi Akses Admin</label>
             <input type="password" id="admin-pass-input" class="input-field" placeholder="Ketik sandi admin..." style="margin-bottom:10px;">
@@ -337,10 +337,10 @@
         </div>
     </div>
 </div>
- 
+
 <!-- ═══════════════════ MAIN APP ═══════════════════ -->
 <div id="main-app">
- 
+
     <!-- HEADER -->
     <div id="main-header">
         <div class="header-inner">
@@ -358,40 +358,40 @@
             </div>
         </div>
     </div>
- 
+
     <!-- BODY -->
     <div class="app-body">
         <!-- LEFT: COMIC -->
         <div>
             <!-- Character Bar -->
             <div class="clay char-bar" id="char-bar" style="margin-bottom:16px;"></div>
- 
+
             <!-- Comic Frame -->
             <div class="clay comic-frame">
                 <div class="comic-frame-header">
                     <div class="page-badge" id="comic-page-title">Halaman 1 · Hari Istimewa</div>
                     <div style="font-size:20px;">🌸</div>
                 </div>
- 
+
                 <div class="narration-box">
                     <div class="narration-label">Narasi</div>
                     <p class="narration-text" id="narration-text">Memuat...</p>
                 </div>
- 
+
                 <div class="illustration-box" id="illustration-box">
                     <div id="illustration-inner" style="display:flex;flex-direction:column;align-items:center;gap:10px;">
                         <span class="illustration-emoji" id="illustration-emoji">🏘️</span>
                     </div>
                     <div class="illustration-desc" id="illustration-desc">Memuat ilustrasi...</div>
                 </div>
- 
+
                 <div class="dialogues-wrap" id="dialogues-wrap"></div>
- 
+
                 <div class="lock-notice" id="lock-notice">
                     🔒 <span>Selesaikan tantangan di kanan untuk melanjutkan!</span>
                 </div>
             </div>
- 
+
             <!-- Navigation -->
             <div class="clay comic-nav" style="margin-top:12px;">
                 <button class="btn-primary btn-ghost btn-sm" id="btn-first" onclick="jumpToPage(0)" style="width:auto;padding:8px 14px;">⏮ Awal</button>
@@ -404,11 +404,11 @@
                     </div>
                     <button class="btn-primary btn-yellow btn-sm" id="btn-next" onclick="nextPage()" style="width:auto;padding:8px 16px;">Selanjutnya →</button>
                 </div>
- 
+
                 <div style="font-size:11px;color:var(--text-muted);font-weight:600;">← → keyboard</div>
             </div>
         </div>
- 
+
         <!-- RIGHT: SIDEBAR -->
         <div class="sidebar">
             <!-- Puzzle -->
@@ -416,7 +416,7 @@
                 <div class="sidebar-title" style="color:var(--purple-deep);">🎮 Tantangan Adat</div>
                 <div id="puzzle-area"></div>
             </div>
- 
+
             <!-- AI Chat -->
             <div class="clay sidebar-card" style="background:linear-gradient(135deg,#fffbf0,#fff9e6);border:2.5px solid var(--yellow);">
                 <div class="sidebar-title" style="color:#7c5500;">✨ Tanya Kakek Wayan AI</div>
@@ -430,13 +430,13 @@
                 </div>
                 <div id="chat-loading" class="pulse hidden" style="font-size:11px;color:#a07040;margin-top:8px;font-weight:700;">⏳ Kakek sedang berpikir...</div>
             </div>
- 
+
             <!-- Vocabulary -->
             <div class="clay sidebar-card">
                 <div class="sidebar-title" style="color:var(--purple-deep);">📖 Kamus Budaya</div>
                 <div id="vocab-area"></div>
             </div>
- 
+
             <!-- Learning Note -->
             <div class="clay sidebar-card" style="background:linear-gradient(135deg,#f0fff4,#d1fae5);border:2px solid var(--green-dark);">
                 <div class="sidebar-title" style="color:#065f46;">🌟 Catatan Edukasi</div>
@@ -445,7 +445,7 @@
         </div>
     </div>
 </div>
- 
+
 <!-- ═══════════════════ ADMIN PANEL OVERLAY ═══════════════════ -->
 <div id="admin-panel-overlay">
     <div class="admin-panel">
@@ -459,7 +459,7 @@
                 <button class="btn-primary btn-sm" onclick="doLogout()" style="width:auto;padding:8px 16px;background:linear-gradient(135deg,#fca5a5,#ef4444);color:white;">Keluar 🚪</button>
             </div>
         </div>
- 
+
         <div class="admin-grid">
             <!-- Visual Customization -->
             <div class="clay" style="padding:24px;">
@@ -478,13 +478,13 @@
                     <option value="9">Halaman 9 - Pesan Generasi Muda</option>
                     <option value="10">Halaman 10 - Penutup</option>
                 </select>
- 
+
                 <label>Deskripsi Ilustrasi</label>
                 <input type="text" id="admin-illus-desc" class="input-field" placeholder="Deskripsi gambar..." style="margin-bottom:14px;">
- 
+
                 <label>Ikon Emoji</label>
                 <input type="text" id="admin-illus-emoji" class="input-field" placeholder="🏘️🍲" style="margin-bottom:14px;">
- 
+
                 <label>Unggah Gambar (JPG/PNG)</label>
                 <input type="file" id="admin-illus-file" accept=".jpg,.jpeg,.png" class="file-input-styled" style="margin-bottom:10px;">
                 <div id="admin-illus-preview" class="preview-box hidden"></div>
@@ -492,18 +492,18 @@
                 <div id="admin-illus-progress" class="hidden" style="height:4px;background:var(--purple-light);border-radius:2px;margin:8px 0;">
                     <div id="admin-illus-progress-fill" style="height:100%;background:var(--purple);border-radius:2px;width:0;transition:width 0.3s;"></div>
                 </div>
- 
+
                 <div class="flex gap-2 mt-2">
                     <button class="btn-primary btn-ghost btn-sm flex-1" id="btn-admin-reset-illus">🔄 Reset Default</button>
                     <button class="btn-primary btn-sm flex-1" id="btn-admin-save-illus" style="background:linear-gradient(135deg,var(--green),var(--green-dark));color:white;">💾 Simpan</button>
                 </div>
- 
+
                 <div style="margin-top:20px;border-top:2px solid var(--purple-light);padding-top:16px;">
                     <div class="admin-section-title">🔄 Reset Semua</div>
                     <button class="btn-primary btn-sm" id="btn-admin-reset-all" style="width:100%;background:linear-gradient(135deg,#fee2e2,#fca5a5);color:#991b1b;">⚠️ Reset Semua Ilustrasi ke Default</button>
                 </div>
             </div>
- 
+
             <!-- Student Results -->
             <div class="clay" style="padding:24px;">
                 <div class="admin-section-title">📊 Progress Siswa (Realtime)</div>
@@ -522,7 +522,7 @@
                         </tbody>
                     </table>
                 </div>
- 
+
                 <div style="margin-top:16px;padding:16px;background:var(--surface2);border-radius:14px;border:2px solid var(--purple-light);">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                         <span style="font-size:13px;font-weight:800;color:var(--purple-deep);">✨ Evaluasi AI</span>
@@ -536,7 +536,7 @@
         </div>
     </div>
 </div>
- 
+
 <!-- ═══════════════════ VICTORY MODAL ═══════════════════ -->
 <div id="victory-modal">
     <div class="clay victory-card">
@@ -550,7 +550,7 @@
         <button class="btn-primary btn-purple" onclick="closeVictory()">Teruskan Membaca 📖</button>
     </div>
 </div>
- 
+
 <script>
 // ─── AUDIO ───
 const synth = {
@@ -573,7 +573,7 @@ const synth = {
     flip() { this.beep(150,'triangle',0.15,0.15); setTimeout(() => this.beep(300,'sine',0.2,0.1), 50); },
     gong() { this.beep(82,'sine',1.5,0.35); this.beep(165,'triangle',1.2,0.18); }
 };
- 
+
 // ─── TOAST ───
 function toast(msg, type='success') {
     const el = document.createElement('div');
@@ -583,7 +583,7 @@ function toast(msg, type='success') {
     setTimeout(() => el.classList.add('show'), 30);
     setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 300); }, 3500);
 }
- 
+
 // ─── COMIC DATA ───
 const COMIC_PAGES = [
     { page:1, title:"Hari yang Istimewa",
@@ -735,7 +735,7 @@ const COMIC_PAGES = [
       vocab:[{t:"Lestari",d:"Keadaan budaya yang tetap hidup, berkembang, dan dijaga kesucian nilainya melintasi zaman."}]
     }
 ];
- 
+
 const CHARS = {
     "I Luh":         {bg:"linear-gradient(135deg,#f9c4d0,#e87fa0)",em:"👩🏽‍💼"},
     "Wayan":         {bg:"linear-gradient(135deg,#bfdbfe,#3b82f6)",em:"👦🏽"},
@@ -747,14 +747,14 @@ const CHARS = {
     "Mbok Gek & Bli De":{bg:"linear-gradient(135deg,#f9c4d0,#22c55e)",em:"👥"},
     "Warga Desa":    {bg:"linear-gradient(135deg,#bfdbfe,#6ee7b7)",em:"🧑🏽‍🤝‍🧑🏽"}
 };
- 
+
 // ─── APP STATE ───
 let currentUser = { name:'', role:'student' };
 let currentPage = 0;
 let customIllus = {}; // {pageNum: {desc,emoji,img}}
 let uploadedImgB64 = null;
 let studentsCache = [];
- 
+
 // Load custom illustrations from localStorage
 function loadCustomIllus() {
     try { customIllus = JSON.parse(localStorage.getItem('komikIlustrasi') || '{}'); } catch(e) { customIllus = {}; }
@@ -762,7 +762,7 @@ function loadCustomIllus() {
 function saveCustomIllus() {
     localStorage.setItem('komikIlustrasi', JSON.stringify(customIllus));
 }
- 
+
 // ─── LOGIN ───
 document.getElementById('btn-login-student').onclick = () => {
     const name = document.getElementById('student-name-input').value.trim();
@@ -784,7 +784,7 @@ document.getElementById('btn-login-admin').onclick = () => {
     currentUser = { name:'Admin Guru', role:'admin' };
     startApp();
 };
- 
+
 function startApp() {
     loadCustomIllus();
     document.getElementById('screen-landing').style.display = 'none';
@@ -800,7 +800,7 @@ function startApp() {
     // Track student in localStorage
     if (currentUser.role==='student') trackStudent();
 }
- 
+
 function doLogout() {
     currentUser = {name:'',role:'student'};
     currentPage = 0;
@@ -813,21 +813,21 @@ function doLogout() {
     closeAdminPanel();
     toast('Berhasil keluar sesi.','info');
 }
- 
+
 // ─── RENDER ───
 function renderComicPage() {
     const p = COMIC_PAGES[currentPage];
- 
+
     // Title
     document.getElementById('comic-page-title').textContent = `Halaman ${p.page} · ${p.title}`;
     document.getElementById('narration-text').textContent = p.narration;
     document.getElementById('page-counter-text').textContent = `${p.page} / 10`;
- 
+
     // Dots
     document.querySelectorAll('.page-dot').forEach((d,i) => {
         d.classList.toggle('active', i===currentPage);
     });
- 
+
     // Illustration
     const pageKey = p.page;
     const ci = customIllus[pageKey];
@@ -849,23 +849,23 @@ function renderComicPage() {
         inner.appendChild(emojiEl);
         document.getElementById('illustration-desc').textContent = (ci && ci.desc) ? ci.desc : p.defaultDesc;
     }
- 
+
     // Character bar
     renderCharBar(p);
- 
+
     // Dialogues
     renderDialogues(p.dialogues);
- 
+
     // Puzzle
     renderPuzzle(p);
- 
+
     // Vocab
     renderVocab(p.vocab);
- 
+
     // Navigation locks
     updateNavLocks(p);
 }
- 
+
 function renderCharBar(p) {
     const bar = document.getElementById('char-bar');
     bar.innerHTML = '<span style="font-size:12px;font-weight:800;color:var(--text-muted);">Tokoh:</span>';
@@ -883,7 +883,7 @@ function renderCharBar(p) {
         bar.appendChild(chip);
     });
 }
- 
+
 function renderDialogues(dialogues) {
     const wrap = document.getElementById('dialogues-wrap');
     wrap.innerHTML = '';
@@ -891,27 +891,27 @@ function renderDialogues(dialogues) {
         const meta = CHARS[d.char] || {bg:'linear-gradient(135deg,#e8deff,#9b7fe8)',em:'🧑🏽'};
         const row = document.createElement('div');
         row.className = `dialogue-row ${d.side==='right'?'right':''}`;
- 
+
         const av = document.createElement('div');
         av.className = 'avatar-circle';
         av.style.background = meta.bg;
         av.textContent = meta.em;
- 
+
         const bub = document.createElement('div');
         bub.className = `bubble ${d.side==='left'?'bubble-left':'bubble-right'}`;
         bub.innerHTML = `<div class="bubble-name">${d.char}</div><div class="bubble-text">${d.text}</div>`;
- 
+
         row.appendChild(av);
         row.appendChild(bub);
         wrap.appendChild(row);
     });
 }
- 
+
 function renderPuzzle(p) {
     const area = document.getElementById('puzzle-area');
     area.innerHTML = '';
     const pz = p.puzzle;
- 
+
     const titleEl = document.createElement('div');
     titleEl.className = 'puzzle-title';
     titleEl.textContent = pz.title;
@@ -920,7 +920,7 @@ function renderPuzzle(p) {
     descEl.textContent = pz.desc;
     area.appendChild(titleEl);
     area.appendChild(descEl);
- 
+
     if (pz.done) {
         const badge = document.createElement('div');
         badge.className = 'completed-badge';
@@ -928,7 +928,7 @@ function renderPuzzle(p) {
         area.appendChild(badge);
         return;
     }
- 
+
     if (pz.type === 'intro') {
         const btn = document.createElement('button');
         btn.className = 'btn-primary btn-purple';
@@ -1012,7 +1012,7 @@ function renderPuzzle(p) {
         area.appendChild(btn);
     }
 }
- 
+
 function renderVocab(vocab) {
     const area = document.getElementById('vocab-area');
     area.innerHTML = '';
@@ -1023,12 +1023,12 @@ function renderVocab(vocab) {
         area.appendChild(item);
     });
 }
- 
+
 function updateNavLocks(p) {
     const btnNext = document.getElementById('btn-next');
     const lockNotice = document.getElementById('lock-notice');
     const btnPrev = document.getElementById('btn-prev');
- 
+
     if (!p.puzzle.done) {
         btnNext.disabled = true;
         btnNext.style.opacity = '0.4';
@@ -1043,7 +1043,7 @@ function updateNavLocks(p) {
     btnPrev.disabled = currentPage === 0;
     btnPrev.style.opacity = currentPage===0 ? '0.4' : '';
 }
- 
+
 function buildPageDots() {
     const dotsEl = document.getElementById('page-dots');
     dotsEl.innerHTML = '';
@@ -1055,7 +1055,7 @@ function buildPageDots() {
         dotsEl.appendChild(d);
     }
 }
- 
+
 function nextPage() {
     if (!COMIC_PAGES[currentPage].puzzle.done) { synth.error(); return; }
     if (currentPage < 9) { currentPage++; synth.flip(); trackStudent(); renderComicPage(); }
@@ -1069,14 +1069,14 @@ function jumpToPage(i) {
 window.nextPage = nextPage;
 window.prevPage = prevPage;
 window.jumpToPage = jumpToPage;
- 
+
 document.addEventListener('keydown', e => {
     if (document.getElementById('screen-landing').style.display==='none' || document.getElementById('screen-landing').style.display==='') {
         if (e.key==='ArrowRight') nextPage();
         if (e.key==='ArrowLeft') prevPage();
     }
 });
- 
+
 // ─── AI CHAT ───
 async function callGemini(system, userMsg) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=`;
@@ -1088,26 +1088,26 @@ async function callGemini(system, userMsg) {
     const data = await res.json();
     return data.candidates?.[0]?.content?.parts?.[0]?.text || 'Aduh Cucuku, Kakek kurang jelas. Coba tanya lagi ya!';
 }
- 
+
 document.getElementById('btn-send-chat').onclick = sendChat;
 document.getElementById('chat-input').addEventListener('keydown', e => { if(e.key==='Enter') sendChat(); });
- 
+
 async function sendChat() {
     const inp = document.getElementById('chat-input');
     const hist = document.getElementById('chat-history');
     const q = inp.value.trim();
     if (!q) return;
- 
+
     const um = document.createElement('div');
     um.className = 'chat-msg user';
     um.innerHTML = `👤 <strong>Kamu:</strong> ${q}`;
     hist.appendChild(um);
     inp.value = '';
     hist.scrollTop = hist.scrollHeight;
- 
+
     const loader = document.getElementById('chat-loading');
     loader.classList.remove('hidden');
- 
+
     try {
         const system = `Kamu adalah Kakek Wayan, sesepuh adat bijaksana dari Karangasem, Bali. Panggil lawan bicara dengan 'Cucuku' atau 'Anakku'. Berbicara hangat dalam bahasa Indonesia, sesekali sisipkan istilah Bali seperti 'Nggih', 'Matur Suksma'. Fokus pada adab Megibung, kebersamaan, dan pelestarian budaya. Jawab singkat 2-3 kalimat.`;
         const reply = await callGemini(system, `Siswa bernama ${currentUser.name} bertanya: ${q}`);
@@ -1126,7 +1126,7 @@ async function sendChat() {
         hist.scrollTop = hist.scrollHeight;
     }
 }
- 
+
 // ─── STUDENT TRACKING ───
 function trackStudent(graduated=false) {
     if (currentUser.role !== 'student') return;
@@ -1138,7 +1138,7 @@ function trackStudent(graduated=false) {
         localStorage.setItem('studentRecords', JSON.stringify(all));
     } catch(e){}
 }
- 
+
 // ─── ADMIN PANEL ───
 function openAdminPanel() {
     if (currentUser.role!=='admin') return;
@@ -1152,7 +1152,7 @@ function closeAdminPanel() {
 }
 window.openAdminPanel = openAdminPanel;
 window.closeAdminPanel = closeAdminPanel;
- 
+
 function updateAdminFields() {
     const pg = parseInt(document.getElementById('admin-select-page').value);
     const ci = customIllus[pg];
@@ -1168,9 +1168,9 @@ function updateAdminFields() {
         pv.classList.add('hidden');
     }
 }
- 
+
 document.getElementById('admin-select-page').onchange = updateAdminFields;
- 
+
 // File upload
 document.getElementById('admin-illus-file').onchange = (e) => {
     const file = e.target.files[0];
@@ -1181,7 +1181,7 @@ document.getElementById('admin-illus-file').onchange = (e) => {
     const fill = document.getElementById('admin-illus-progress-fill');
     prog.classList.remove('hidden');
     fill.style.width='20%';
- 
+
     const reader = new FileReader();
     reader.onload = (ev) => {
         fill.style.width='60%';
@@ -1208,7 +1208,7 @@ document.getElementById('admin-illus-file').onchange = (e) => {
     };
     reader.readAsDataURL(file);
 };
- 
+
 document.getElementById('btn-admin-save-illus').onclick = () => {
     const pg = parseInt(document.getElementById('admin-select-page').value);
     const desc = document.getElementById('admin-illus-desc').value.trim();
@@ -1219,7 +1219,7 @@ document.getElementById('btn-admin-save-illus').onclick = () => {
     synth.success();
     if (currentPage === pg-1) renderComicPage();
 };
- 
+
 document.getElementById('btn-admin-reset-illus').onclick = () => {
     const pg = parseInt(document.getElementById('admin-select-page').value);
     delete customIllus[pg];
@@ -1229,7 +1229,7 @@ document.getElementById('btn-admin-reset-illus').onclick = () => {
     toast(`Halaman ${pg} dikembalikan ke default.`,'info');
     if (currentPage === pg-1) renderComicPage();
 };
- 
+
 document.getElementById('btn-admin-reset-all').onclick = () => {
     if (!confirm('Reset semua ilustrasi ke default?')) return;
     customIllus = {};
@@ -1239,7 +1239,7 @@ document.getElementById('btn-admin-reset-all').onclick = () => {
     renderComicPage();
     toast('Semua ilustrasi dikembalikan ke default.','info');
 };
- 
+
 // Student records
 function loadStudentRecords() {
     try {
@@ -1263,7 +1263,7 @@ function loadStudentRecords() {
         });
     } catch(e) {}
 }
- 
+
 // AI Analyze students
 document.getElementById('btn-ai-analyze').onclick = async () => {
     loadStudentRecords();
@@ -1272,7 +1272,7 @@ document.getElementById('btn-ai-analyze').onclick = async () => {
     const result = document.getElementById('ai-eval-result');
     loader.classList.remove('hidden');
     result.classList.add('hidden');
- 
+
     const dataStr = studentsCache.map(s=>`- ${s.name}: Halaman ${s.page}/10, Tantangan ${s.solved}/10, Lulus: ${s.graduated?'Ya':'Belum'}`).join('\n');
     const system = `Kamu adalah Asisten Kurikulum Merdeka & Analis PjBL. Analisis data kemajuan siswa mempelajari tradisi Megibung Karangasem. Buat laporan singkat: 1) Analisis kognitif siswa, 2) Perkembangan karakter sosial (Gotong Royong), 3) Rekomendasi untuk guru.`;
     try {
@@ -1287,8 +1287,12 @@ document.getElementById('btn-ai-analyze').onclick = async () => {
         loader.classList.add('hidden');
     }
 };
- 
+
 // Victory modal
 function closeVictory() {
     document.getElementById('victory-modal').classList.remove('show');
 }
+window.closeVictory = closeVictory;
+</script>
+</body>
+</html>
